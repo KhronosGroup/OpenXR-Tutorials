@@ -112,7 +112,7 @@ public:
     }
 
 private:
-    int overflow(int c) {
+    int overflow(int c) override {
         if (c == traits_type::eof()) {
             *this->pptr() = traits_type::to_char_type(c);
             this->sbumpc();
@@ -120,7 +120,7 @@ private:
         return this->sync() ? traits_type::eof() : traits_type::not_eof(c);
     }
     std::string str;
-    int sync() {
+    int sync() override {
         int rc = 0;
         if (this->pbase() != this->pptr()) {
             char writebuf[bufsize + 1];

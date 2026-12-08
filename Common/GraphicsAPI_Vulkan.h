@@ -12,7 +12,7 @@ class GraphicsAPI_Vulkan : public GraphicsAPI {
 public:
     GraphicsAPI_Vulkan();
     GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId systemId);
-    ~GraphicsAPI_Vulkan();
+    ~GraphicsAPI_Vulkan() override;
 
     void* CreateDesktopSwapchain(const SwapchainCreateInfo& swapchainCI) override;
     void DestroyDesktopSwapchain(void*& swapchain) override;
