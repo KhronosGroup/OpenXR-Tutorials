@@ -320,6 +320,7 @@ private:
             actionCI.actionType = xrActionType;
             // Subaction paths, e.g. left and right hand. To distinguish the same action performed on different devices.
             std::vector<XrPath> subaction_xrpaths;
+            subaction_xrpaths.reserve(subaction_paths.size());
             for (auto p : subaction_paths) {
                 subaction_xrpaths.push_back(CreateXrPath(p));
             }
@@ -1320,6 +1321,9 @@ public:
         }
         case APP_CMD_TERM_WINDOW: {
             appState->nativeWindow = nullptr;
+            break;
+        }
+        default: {
             break;
         }
         }

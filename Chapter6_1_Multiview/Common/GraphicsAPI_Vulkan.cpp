@@ -16,7 +16,7 @@
         VkResult result = (x);                                                                     \
         if (result != VK_SUCCESS) {                                                                \
             std::cout << "ERROR: VULKAN: " << std::hex << "0x" << result << std::dec << std::endl; \
-            std::cout << "ERROR: VULKAN: " << y << std::endl;                                      \
+            std::cout << "ERROR: VULKAN: " << (y) << std::endl;                                    \
         }                                                                                          \
     }
 
@@ -116,7 +116,7 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan() {
 #endif
     for (const std::string &requestExtension : instanceExtensionNames) {
         for (const VkExtensionProperties &extensionProperty : instanceExtensionProperties) {
-            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName))
+            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName) != 0)
                 continue;
             else
                 activeInstanceExtensions.push_back(requestExtension.c_str());
@@ -175,15 +175,15 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan() {
     }
 
     uint32_t deviceExtensionCount = 0;
-    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, 0, &deviceExtensionCount, 0), "Failed to enumerate DeviceExtensionProperties.");
+    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, nullptr, &deviceExtensionCount, nullptr), "Failed to enumerate DeviceExtensionProperties.");
     std::vector<VkExtensionProperties> deviceExtensionProperties;
     deviceExtensionProperties.resize(deviceExtensionCount);
 
-    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, 0, &deviceExtensionCount, deviceExtensionProperties.data()), "Failed to enumerate DeviceExtensionProperties.");
+    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, nullptr, &deviceExtensionCount, deviceExtensionProperties.data()), "Failed to enumerate DeviceExtensionProperties.");
     const std::vector<std::string> &deviceExtensionNames = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
     for (const std::string &requestExtension : deviceExtensionNames) {
         for (const VkExtensionProperties &extensionProperty : deviceExtensionProperties) {
-            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName))
+            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName) != 0)
                 continue;
             else
                 activeDeviceExtensions.push_back(requestExtension.c_str());
@@ -274,7 +274,7 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId syste
     const std::vector<std::string> &openXrInstanceExtensionNames = GetInstanceExtensionsForOpenXR(m_xrInstance, systemId);
     for (const std::string &requestExtension : openXrInstanceExtensionNames) {
         for (const VkExtensionProperties &extensionProperty : instanceExtensionProperties) {
-            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName))
+            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName) != 0)
                 continue;
             else
                 activeInstanceExtensions.push_back(requestExtension.c_str());
@@ -340,18 +340,18 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId syste
     }
 
     uint32_t deviceExtensionCount = 0;
-    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, 0, &deviceExtensionCount, 0), "Failed to enumerate DeviceExtensionProperties.");
+    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, nullptr, &deviceExtensionCount, nullptr), "Failed to enumerate DeviceExtensionProperties.");
     std::vector<VkExtensionProperties> deviceExtensionProperties;
     deviceExtensionProperties.resize(deviceExtensionCount);
 
-    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, 0, &deviceExtensionCount, deviceExtensionProperties.data()), "Failed to enumerate DeviceExtensionProperties.");
+    VULKAN_CHECK(vkEnumerateDeviceExtensionProperties(physicalDevice, nullptr, &deviceExtensionCount, deviceExtensionProperties.data()), "Failed to enumerate DeviceExtensionProperties.");
     std::vector<std::string> openXrDeviceExtensionNames = GetDeviceExtensionsForOpenXR(m_xrInstance, systemId);
 #if XR_TUTORIAL_ENABLE_MULTIVIEW
     openXrDeviceExtensionNames.push_back(VK_KHR_MULTIVIEW_EXTENSION_NAME);
 #endif
     for (const std::string &requestExtension : openXrDeviceExtensionNames) {
         for (const VkExtensionProperties &extensionProperty : deviceExtensionProperties) {
-            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName))
+            if (strcmp(requestExtension.c_str(), extensionProperty.extensionName) != 0)
                 continue;
             else
                 activeDeviceExtensions.push_back(requestExtension.c_str());
@@ -539,7 +539,7 @@ void *GraphicsAPI_Vulkan::GetDesktopSwapchainImage(void *swapchain, uint32_t ind
     VkSwapchainKHR vkSwapchain = (VkSwapchainKHR)swapchain;
     std::vector<VkImage> swapchainImages;
     uint32_t swapchainImagesCount = 0;
-    VULKAN_CHECK(vkGetSwapchainImagesKHR(device, vkSwapchain, &swapchainImagesCount, 0), "Failed to get Swapchain Images");
+    VULKAN_CHECK(vkGetSwapchainImagesKHR(device, vkSwapchain, &swapchainImagesCount, nullptr), "Failed to get Swapchain Images");
     swapchainImages.resize(swapchainImagesCount);
     VULKAN_CHECK(vkGetSwapchainImagesKHR(device, vkSwapchain, &swapchainImagesCount, swapchainImages.data()), "Failed to get Swapchain Images");
 

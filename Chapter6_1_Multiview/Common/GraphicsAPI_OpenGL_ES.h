@@ -12,7 +12,7 @@ class GraphicsAPI_OpenGL_ES : public GraphicsAPI {
 public:
     GraphicsAPI_OpenGL_ES();
     GraphicsAPI_OpenGL_ES(XrInstance m_xrInstance, XrSystemId systemId);
-    ~GraphicsAPI_OpenGL_ES();
+    ~GraphicsAPI_OpenGL_ES() override;
 
     void* CreateDesktopSwapchain(const SwapchainCreateInfo& swapchainCI) override;
     void DestroyDesktopSwapchain(void*& swapchain) override;

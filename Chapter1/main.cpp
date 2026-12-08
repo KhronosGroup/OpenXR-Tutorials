@@ -82,6 +82,9 @@ public:
             appState->nativeWindow = nullptr;
             break;
         }
+        default: {
+            break;
+        }
         }
     }
     // XR_DOCS_TAG_END_Android_System_Functionality1

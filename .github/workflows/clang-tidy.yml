@@ -16,7 +16,6 @@ jobs:
       # Same packages as the Linux build, plus clang-tidy. glslang-tools is needed to configure:
       # the chapters compile their Vulkan shaders with glslangValidator.
       # Pin clang-tidy 17: newer versions add checks under the bugprone-* and performance-* globs.
-      # Check that it runs here, where a failure isn't hidden by continue-on-error.
       - name: Setup
         run: |
           sudo apt-get update
@@ -26,7 +25,6 @@ jobs:
             libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev \
             libxrandr-dev libxxf86vm-dev \
             clang-tidy-17
-          clang-tidy-17 --version
       - name: Checkout
         uses: actions/checkout@v7
       # Only generate the OpenXR headers; clang-tidy doesn't need the projects to be built.
@@ -40,10 +38,7 @@ jobs:
           done
       # Check each of the tutorial's source files once. Header warnings are limited by
       # HeaderFilterRegex in .clang-tidy.
-      # Not blocking yet: the Vulkan, OpenGL (GLX) and Linux-only code hasn't been run through
-      # clang-tidy before. Remove continue-on-error once the findings are fixed.
       - name: Run clang-tidy
-        continue-on-error: true
         run: |
           status=0
           for project in . Chapter6_1_Multiview; do
