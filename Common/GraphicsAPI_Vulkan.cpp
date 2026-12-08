@@ -1054,6 +1054,7 @@ void GraphicsAPI_Vulkan::DestroyPipeline(void *&pipeline) {
     vkDestroyRenderPass(device, renderPass, nullptr);
     vkDestroyDescriptorSetLayout(device, descSetLayout, nullptr);
     vkDestroyPipeline(device, vkPipeline, nullptr);
+    vkDestroyPipelineLayout(device, pipelineLayout, nullptr);
     pipelineResources.erase(vkPipeline);
     pipeline = nullptr;
 }

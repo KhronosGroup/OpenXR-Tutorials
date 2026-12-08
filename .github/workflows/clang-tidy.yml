@@ -13,8 +13,10 @@ jobs:
     name: clang-tidy (Linux)
     runs-on: ubuntu-24.04
     steps:
-      # Same packages as the Linux build. glslang-tools is needed to configure: the chapters
-      # compile their Vulkan shaders with glslangValidator.
+      # Same packages as the Linux build, plus clang-tidy. glslang-tools is needed to configure:
+      # the chapters compile their Vulkan shaders with glslangValidator.
+      # Pin clang-tidy 17: newer versions add checks under the bugprone-* and performance-* globs.
+      # Check that it runs here, where a failure isn't hidden by continue-on-error.
       - name: Setup
         run: |
           sudo apt-get update
@@ -22,14 +24,11 @@ jobs:
             libvulkan-dev vulkan-utility-libraries-dev spirv-tools glslang-tools \
             libx11-xcb-dev libxcb-dri2-0-dev libxcb-glx0-dev libxcb-icccm4-dev libxcb-keysyms1-dev \
             libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev \
-            libxrandr-dev libxxf86vm-dev
+            libxrandr-dev libxxf86vm-dev \
+            clang-tidy-17
+          clang-tidy-17 --version
       - name: Checkout
         uses: actions/checkout@v7
-      # Pin the version: newer versions add checks under the bugprone-* and performance-* globs.
-      - name: Install clang-tidy
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install clang-tidy==17.0.1
       # Only generate the OpenXR headers; clang-tidy doesn't need the projects to be built.
       # Chapter6_1_Multiview is a separate CMake project.
       - name: Configure
@@ -52,7 +51,7 @@ jobs:
             jq -r '.[].file' "$build/compile_commands.json" \
               | grep -E '/(Common|Chapter[0-9][^/]*)/[^/]+\.(c|cpp)$' | grep -v -E '/(build-tidy|thirdparty)/' \
               | sort -u \
-              | xargs -r -P "$(nproc)" -n 1 "$RUNNER_TEMP/venv/bin/clang-tidy" -p "$build" --quiet --warnings-as-errors='*' \
+              | xargs -r -P "$(nproc)" -n 1 clang-tidy-17 -p "$build" --quiet --warnings-as-errors='*' \
               || status=1
           done
           exit $status
