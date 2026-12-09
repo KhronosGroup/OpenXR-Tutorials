@@ -44,7 +44,7 @@ Download [Android Studio](https://developer.android.com/studio) 2024.3.2 or late
 
 Android Prequisites:
 * SDK: 29
-* NDK: 27.2.12479018
+* NDK: 29.0.14206865
 * CMake: 3.28.3+
 
 See additional [prerequisites](#Prerequisites).
