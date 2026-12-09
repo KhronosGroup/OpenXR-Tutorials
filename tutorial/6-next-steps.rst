@@ -269,7 +269,7 @@ With the swapchains correctly set up, we now need to update our resources for re
 	:dedent: 4
 	:emphasize-lines: 2, 3
 
-Because of the larger size of the camera constant/uniform buffer, we need to align the size of the structure, so that it's compatibile with the graphics API. We use ``GraphicsAPI::AlignSizeForUniformBuffer()`` to align up the size when creating the buffer.
+Because of the larger size of the camera constant/uniform buffer, we need to align the size of the structure, so that it's compatible with the graphics API. We use ``GraphicsAPI::AlignSizeForUniformBuffer()`` to align up the size when creating the buffer.
 
 .. literalinclude:: ../Chapter6_1_Multiview/Chapter6/main.cpp
 	:language: cpp
@@ -410,7 +410,7 @@ In this section, we describe some of the background changes to the shaders and `
 
 .. only:: opengl
 
-	Enusre you have support for ``GL_OVR_multiview`` by checking the extensions and that you have loaded the ``glFramebufferTextureMultiviewOVR()`` function pointer, if you need to do so. You will use this to create a framebuffer that supports rendering to multiple layers.
+	Ensure you have support for ``GL_OVR_multiview`` by checking the extensions and that you have loaded the ``glFramebufferTextureMultiviewOVR()`` function pointer, if you need to do so. You will use this to create a framebuffer that supports rendering to multiple layers.
 	See this example from ARM's OpenGL ES SDK for Android `here <https://arm-software.github.io/opengl-es-sdk-for-android/multiview.html>`_, which works for OpenGL too.
 
 	Modify the shader to use ``gl_ViewIndex_OVR`` and the GL_OVR_multiview GLSL extension. The line ``layout(num_views = 2) in`` specifies the number of views the vertex shader a will broadcast to.
@@ -421,7 +421,7 @@ In this section, we describe some of the background changes to the shaders and `
 
 .. only:: opengles
 
-	Enusre you have support for ``GL_OVR_multiview`` by checking the extensions and that you have loaded the ``glFramebufferTextureMultiviewOVR()`` function pointer, if you need to do so. You will use this to create a framebuffer that supports rendering to multiple layers.
+	Ensure you have support for ``GL_OVR_multiview`` by checking the extensions and that you have loaded the ``glFramebufferTextureMultiviewOVR()`` function pointer, if you need to do so. You will use this to create a framebuffer that supports rendering to multiple layers.
 	See this example from ARM's OpenGL ES SDK for Android `here <https://arm-software.github.io/opengl-es-sdk-for-android/multiview.html>`_.
 
 	Modify the shader to use ``gl_ViewIndex_OVR`` and the GL_OVR_multiview GLSL extension. The line ``layout(num_views = 2) in`` specifies the number of views the vertex shader a will broadcast to.
@@ -659,7 +659,7 @@ Firstly, ensure that you are building the OpenXR provided API layers from the `O
 
 	To enable API layers, add the ``XR_API_LAYER_PATH=<path>`` environment variable to your project or your system. Something like this: ``XR_API_LAYER_PATH=<openxr_base>/<build_folder>/src/api_layers/;<another_path>``. In this tutorial, the API layer files are found in ``<cmake_source_folder>/build/_deps/openxr-build/src/api_layers/``.
 
-	The method described above sets the ``XR_API_LAYER_PATH`` environment variable, which overrrides the Operating System's default API Layers Paths. See `OpenXR API Layers - Overriding the Default API Layer Paths <https://github.com/KhronosGroup/OpenXR-SDK-Source/blob/main/specification/loader/api_layer.adoc#overriding-the-default-api-layer-paths>`_. For more information on the default Desktop API Layer Discovery, see `OpenXR API Layers - Desktop API Layer Discovery <https://github.com/KhronosGroup/OpenXR-SDK-Source/blob/main/specification/loader/api_layer.adoc#desktop-api-layer-discovery>`_.
+	The method described above sets the ``XR_API_LAYER_PATH`` environment variable, which overrides the Operating System's default API Layers Paths. See `OpenXR API Layers - Overriding the Default API Layer Paths <https://github.com/KhronosGroup/OpenXR-SDK-Source/blob/main/specification/loader/api_layer.adoc#overriding-the-default-api-layer-paths>`_. For more information on the default Desktop API Layer Discovery, see `OpenXR API Layers - Desktop API Layer Discovery <https://github.com/KhronosGroup/OpenXR-SDK-Source/blob/main/specification/loader/api_layer.adoc#desktop-api-layer-discovery>`_.
 
 	The path must point to a folder containing a ``.json`` file similar to the one for XR_APILAYER_LUNARG_core_validation, shown below:
 
@@ -680,7 +680,7 @@ Firstly, ensure that you are building the OpenXR provided API layers from the `O
 
 .. only:: android
 
-	The Android OpenXR Loader will find API Layers be reading all of the ``.json`` files in specific locations within the APK assets folder. The APK assest folder will be something like ``app/src/main/assets/``. Under that folder, the loader will check for implicit and explicit layers in these directories:
+	The Android OpenXR Loader will find API Layers by reading all of the ``.json`` files in specific locations within the APK assets folder. The APK assets folder will be something like ``app/src/main/assets/``. Under that folder, the loader will check for implicit and explicit layers in these directories:
 
 	.. code-block::
 

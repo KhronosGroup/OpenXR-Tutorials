@@ -105,7 +105,7 @@ This section will help you set up your development environment. Here your choice
 
 	.. only:: opengl
 
-		For this tutorial, we are using the 'gfxwrapper' for the OpenGL API found as a part of the `OpenXR-SDK-Source <https://github.com/KhronosGroup/OpenXR-SDK-Source>`_ reposity under ``src/common/``.
+		For this tutorial, we are using the 'gfxwrapper' for the OpenGL API found as a part of the `OpenXR-SDK-Source <https://github.com/KhronosGroup/OpenXR-SDK-Source>`_ repository under ``src/common/``.
 		If you want to use OpenGL stand-alone, you will need to use WGL to create a valid OpenGL Context for Microsoft Windows - `Creating an OpenGL Context WGL <https://www.khronos.org/opengl/wiki/Creating_an_OpenGL_Context_(WGL)>`_. You will also need to use a function loader like GLAD to access functions for OpenGL - `GLAD <https://glad.dav1d.de/>`_.
 
 		You will need GPU that supports at least OpenGL 4.3 for this tutorial.
@@ -130,7 +130,7 @@ This section will help you set up your development environment. Here your choice
 
 	.. only:: opengl
 
-		For this tutorial, we are using the 'gfxwrapper' for the OpenGL API found as a part of the `OpenXR-SDK-Source <https://github.com/KhronosGroup/OpenXR-SDK-Source>`_ reposity under ``src/common/``.
+		For this tutorial, we are using the 'gfxwrapper' for the OpenGL API found as a part of the `OpenXR-SDK-Source <https://github.com/KhronosGroup/OpenXR-SDK-Source>`_ repository under ``src/common/``.
 		If you want to use OpenGL stand-alone, you will need to use GLX to create a valid OpenGL Context for Linux - see `Tutorial: OpenGL 3.0 Context Creation (GLX) <https://www.khronos.org/opengl/wiki/Tutorial:_OpenGL_3.0_Context_Creation_(GLX)>`_. You will also need to use a function loader like GLAD to access functions for OpenGL - see `https://glad.dav1d.de <https://glad.dav1d.de/>`_.
 
 		You will need GPU that supports at least OpenGL 4.3 for this tutorial.
@@ -155,7 +155,7 @@ This section will help you set up your development environment. Here your choice
 
 	.. only:: opengles
 
-		For this tutorial, we are using the 'gfxwrapper' for the OpenGL ES API found as a part of the `OpenXR-SDK-Source <https://github.com/KhronosGroup/OpenXR-SDK-Source>`_ reposity under ``src/common/``.
+		For this tutorial, we are using the 'gfxwrapper' for the OpenGL ES API found as a part of the `OpenXR-SDK-Source <https://github.com/KhronosGroup/OpenXR-SDK-Source>`_ repository under ``src/common/``.
 		If you want to use OpenGL ES stand-alone, you will need to use EGL to create a valid OpenGL ES Context for Android - `EGL Overview <https://www.khronos.org/egl>`_. You will also need to use a function loader like GLAD to access functions for OpenGL ES - `GLAD <https://glad.dav1d.de/>`_.
 
 		You will need an Android device that supports at least OpenGL ES 3.1 for this tutorial.
@@ -413,11 +413,11 @@ This section explains how to set up your project ready for :ref:`Chapter 2<2.1 C
 
 	:git_release:`AndroidBuildFolder.zip`
 
-	First, create a *workspace* folder and copy the downloaded zip archive into that folder. Unzip the archive in place and rename the ``AndroidBuildFolder`` folder to ``Chapter2``. You can delete the used zip archive as it's no longer needed. Open Android Studio and then open the ``Chapter2`` foler that was created.
+	First, create a *workspace* folder and copy the downloaded zip archive into that folder. Unzip the archive in place and rename the ``AndroidBuildFolder`` folder to ``Chapter2``. You can delete the used zip archive as it's no longer needed. Open Android Studio and then open the ``Chapter2`` folder that was created.
 
 	*Now follow instructions under the CMake and CMakeLists.txt headings of this sub-chapter and then go straight on to 1.4.2 Common Files.*
 
-	**For a detailed explantion of the Android build folder set up continue below:**
+	**For a detailed explanation of the Android build folder set up continue below:**
 
 	.. rubric:: Android Studio
 
@@ -919,7 +919,7 @@ Then, we create the actual platform-specific main function (our entry point to t
 
 .. only:: windows or linux
 
-	If you wish to run the application outside of you IDE, you will need to be aware of the working directory for the application to run correctly.	For example, To run the debug varinat of the Chapter2 application, use this:
+	If you wish to run the application outside of your IDE, you will need to be aware of the working directory for the application to run correctly.	For example, To run the debug variant of the Chapter2 application, use this:
 
 .. only:: windows
 

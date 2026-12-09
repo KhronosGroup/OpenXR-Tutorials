@@ -2,7 +2,7 @@
 4 Interactions
 ##############
 
-The goal of this chapter is to build an application that uses OpenXR actions to create interactivity. We will render numerous colored cubes for the user play with and build stuctures. First, we will update our build files and folders.
+The goal of this chapter is to build an application that uses OpenXR actions to create interactivity. We will render numerous colored cubes for the user to play with and build structures. First, we will update our build files and folders.
 
 .. only:: windows or linux
 
@@ -178,7 +178,7 @@ Here, we create a proposed match-up between our app-specific actions and XrPaths
 The suggested bindings are not guaranteed to be used: that's up to the runtime. Some runtimes allow users to override the default bindings, and OpenXR expects this.
 
 
-For OpenXR hand controllers, we distinguish between a "grip pose", representing the orientation of the handle of the device, and an "aim pose" - which is oriented where the device "points". The relative orientations of these will vary between different controller configurations, so again, it's important to test with the devices you have. Let the runtime worry about adaptating to different devices that you haven't tested.
+For OpenXR hand controllers, we distinguish between a "grip pose", representing the orientation of the handle of the device, and an "aim pose" - which is oriented where the device "points". The relative orientations of these will vary between different controller configurations, so again, it's important to test with the devices you have. Let the runtime worry about adapting to different devices that you haven't tested.
 
 .. figure:: images/standard-poses.png
 	:alt: OpenXR Standard Controller Poses
@@ -387,7 +387,7 @@ Careful use of this polling metadata will help you to create applications that a
 4.7 Summary
 ***********
 
-In this chapter, you have learned about Actions, Controller Profiles, Bindings. You've learned the principles and best practices of the action systm: how to specify bindings, and when to use different binding profiles. And you've created interactions for your app that demonstrate these principles in practice.
+In this chapter, you have learned about Actions, Controller Profiles, Bindings. You've learned the principles and best practices of the action system: how to specify bindings, and when to use different binding profiles. And you've created interactions for your app that demonstrate these principles in practice.
 
 Below is a download link to a zip archive for this chapter containing all the C++ and CMake code for all platform and graphics APIs.
 
