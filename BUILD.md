@@ -42,11 +42,11 @@ Open the `openxr-tutorial` solution file and build the `ALL_BUILD` project. Sele
 
 Download [Android Studio](https://developer.android.com/studio) 2024.3.2 or later.
 
-Android Prequisites:
+Android Prerequisites:
 * SDK: 29
 * NDK: 27.2.12479018
 * CMake: 3.28.3+
 
 See additional [prerequisites](#Prerequisites).
 
-Open Android Studio and open one of the `Chapter` folders from within the reposity. Click the green hammer icon to build the project. Connect your Android device and set up any USB debugging and `adb` requirements. Click the plain green bug icon to run and debug.
+Open Android Studio and open one of the `Chapter` folders from within the repository. Click the green hammer icon to build the project. Connect your Android device and set up any USB debugging and `adb` requirements. Click the plain green bug icon to run and debug.
