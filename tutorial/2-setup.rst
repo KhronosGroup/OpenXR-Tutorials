@@ -586,7 +586,7 @@ Below is a table describing the states of :openxr_ref:`XrSessionState`:
 +-------------------------------+-------------------------------------------------------------------------------------------------------------------------+
 | XR_SESSION_STATE_LOSS_PENDING | The runtime is indicating that the current session is no longer valid and should be destroyed. (*)                      |
 +-------------------------------+-------------------------------------------------------------------------------------------------------------------------+
-| XR_SESSION_STATE_EXITING      | The runtime is requesting that the application destroy the session. Usually triggered by a user request.                 |
+| XR_SESSION_STATE_EXITING      | The runtime is requesting that the application destroy the session. Usually triggered by a user request.                |
 +-------------------------------+-------------------------------------------------------------------------------------------------------------------------+
 
 (*) Applications may wish to re-create objects like :openxr_ref:`XrSystemId` and :openxr_ref:`XrSession` if hardware changes are detected.
