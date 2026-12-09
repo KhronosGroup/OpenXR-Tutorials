@@ -2,13 +2,42 @@ name: 'Android Build Chapters'
 on:
   pull_request:
     branches: [ "main" ]
+  # Builds on main refresh the Gradle cache that new pull requests start from.
+  push:
+    branches: [ "main" ]
 #     tags:
 #       - "v*.*.*"
 #   workflow_dispatch:
 
+# Every chapter uses the same Android Gradle Plugin, Gradle and OpenXR loader
+# versions. The 'dependencies' job downloads them once and saves the Gradle
+# user home to the GitHub Actions cache; the matrix jobs restore it instead of
+# each fetching everything from Maven again.
 jobs:
+  dependencies:
+    name: Android Gradle Dependencies
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          # Open-source (MIT) cache provider. The cache key is a hash of the
+          # Gradle build files, so every job in a run uses the same key.
+          cache-provider: basic
+          # By default only the default branch writes the cache. This job has to
+          # write it on pull requests too, so the matrix jobs below can restore it.
+          cache-read-only: false
+      - name: Download dependencies
+        run: |
+          cd Chapter1
+          chmod 755 gradlew
+          ./gradlew assembleDebug
+
   build:
     name: Android Build
+    needs: dependencies
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: true
@@ -20,6 +49,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          # Restore the cache written by the 'dependencies' job without each
+          # matrix job saving its own copy.
+          cache-read-only: true
       - name: Build ${{ matrix.chapter }} using ${{ matrix.graphics }} on ${{ matrix.os }}
         run: |
           echo "Building ${{ matrix.chapter }} using ${{ matrix.graphics }} on ${{ matrix.os }} ${{ github.ref_name }}"
