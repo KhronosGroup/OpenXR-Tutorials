@@ -10,7 +10,7 @@ All functions, types and constants for an extension are found in OpenXR headers.
 
 * The second requires build time linking to resolve the symbols created by the declared function prototypes.
 
-In this chapter, we will load the functions pointers. We'll see how extensions add to the core OpenXR API and look at specific cases: hand tracking and compostion layer depth.
+In this chapter, we will load the function pointers. We'll see how extensions add to the core OpenXR API and look at specific cases: hand tracking and composition layer depth.
 
 *****************
 5.1 Hand Tracking
