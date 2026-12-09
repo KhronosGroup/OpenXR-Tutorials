@@ -4,6 +4,8 @@
 
 With your project created and your application building and running, we can start to use OpenXR. The goal of this chapter is to create an :openxr_ref:`XrInstance` and an :openxr_ref:`XrSession`, and setup the OpenXR event loop. This OpenXR code is needed to setup the core functionality of an OpenXR application to have that application interact with the OpenXR runtime and your graphics API correctly.
 
+CI TEST
+
 ************************
 2.1 Creating an Instance
 ************************
