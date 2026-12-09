@@ -15,14 +15,16 @@ jobs:
       matrix:
         os: [windows-latest]
         target: [windows]
-        graphics: [VULKAN, OPENGL, DX11, DX12]
+        graphics: [VULKAN, OPENGL, D3D11, D3D12]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Build ${{ matrix.gfx }} on ${{ matrix.os }}
+      # cmake/graphics_api_select.cmake reads the graphics API from GFX.
+      - name: Build ${{ matrix.graphics }} on ${{ matrix.os }}
+        env:
+          GFX: ${{ matrix.graphics }}
         run: |
           echo "Building ${{ matrix.os }} ${{ github.ref_name }}"
-          set GFX=${{ matrix.graphics }}
           mkdir build
           cd build
           cmake ..

@@ -20,9 +20,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Build ${{ matrix.chapter }} using ${{ matrix.gfx }} on ${{ matrix.os }}
+      - name: Build ${{ matrix.chapter }} using ${{ matrix.graphics }} on ${{ matrix.os }}
         run: |
-          echo "Building ${{ matrix.chapter }} using ${{ matrix.gfx }} on ${{ matrix.os }} ${{ github.ref_name }}"
+          echo "Building ${{ matrix.chapter }} using ${{ matrix.graphics }} on ${{ matrix.os }} ${{ github.ref_name }}"
           export GFX=${{ matrix.graphics }}
           cd ${{ matrix.chapter }}
           chmod 755 gradlew
