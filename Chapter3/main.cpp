@@ -428,6 +428,8 @@ private:
             m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_OpenGL
+#if !defined(__ANDROID__)
+        // Windows and Linux: the shaders are compiled into the build directory; read them as files relative to the working directory.
         // XR_DOCS_TAG_BEGIN_CreateResources2_VulkanWindowsLinux
         if (m_apiType == VULKAN) {
             std::vector<char> vertexSource = ReadBinaryFile("VertexShader.spv");
@@ -437,7 +439,8 @@ private:
             m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_VulkanWindowsLinux
-#if defined(__ANDROID__)
+#else   // defined(__ANDROID__)
+        // Android: the shaders are packed in the APK as assets, so read them through the AAssetManager.
         // XR_DOCS_TAG_BEGIN_CreateResources2_VulkanAndroid
         if (m_apiType == VULKAN) {
             std::vector<char> vertexSource = ReadBinaryFile("shaders/VertexShader.spv", androidApp->activity->assetManager);
@@ -454,7 +457,7 @@ private:
             m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_OpenGLES
-#endif
+#endif  // !defined(__ANDROID__)
         // XR_DOCS_TAG_BEGIN_CreateResources2_D3D
         if (m_apiType == D3D11) {
             std::vector<char> vertexSource = ReadBinaryFile("VertexShader_5_0.cso");
