@@ -5,7 +5,7 @@ plugins {
 android {
     namespace 'org.khronos.OpenXRTutorialChapter3'
     compileSdk 29
-    ndkVersion '27.2.12479018'
+    ndkVersion '29.0.14206865'
 
     defaultConfig {
         applicationId "org.khronos.OpenXRTutorialChapter3"
