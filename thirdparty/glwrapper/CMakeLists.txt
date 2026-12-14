@@ -10,7 +10,7 @@ if(NOT TARGET tutorial_glwrapper)
     if(ANDROID)
         find_package(OpenGLES REQUIRED COMPONENTS V31)
         find_package(EGL REQUIRED)
-    else()
+    elseif(NOT APPLE) # OpenXR has no OpenGL binding for macOS.
         find_package(OpenGL)
     endif()
 

@@ -51,6 +51,12 @@
 #endif
 #endif  // __linux__
 
+#if defined(__APPLE__)
+#if defined(XR_TUTORIAL_USE_VULKAN)
+#define XR_USE_GRAPHICS_API_VULKAN
+#endif
+#endif  // __APPLE__
+
 #if defined(__ANDROID__)
 #include <android_native_app_glue.h>
 #define XR_USE_PLATFORM_ANDROID

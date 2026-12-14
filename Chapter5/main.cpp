@@ -1592,7 +1592,7 @@ void OpenXRTutorial_Main(GraphicsAPI_Type apiType) {
     app.Run();
 }
 
-#if defined(_WIN32) || (defined(__linux__) && !defined(__ANDROID__))
+#if defined(_WIN32) || (defined(__linux__) && !defined(__ANDROID__)) || defined(__APPLE__)
 int main(int argc, char **argv) {
     OpenXRTutorial_Main(XR_TUTORIAL_GRAPHICS_API);
 }

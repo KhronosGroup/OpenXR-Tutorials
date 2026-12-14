@@ -281,11 +281,20 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId syste
             break;
         }
     }
+#if defined(__APPLE__)
+    // Vulkan on macOS runs on MoltenVK, a portability driver, which Vulkan lists only to instances that ask for portability drivers.
+    if (!IsStringInVector(activeInstanceExtensions, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME)) {
+        activeInstanceExtensions.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
+    }
+#endif
 
     VkInstanceCreateInfo instanceCI;
     instanceCI.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
     instanceCI.pNext = nullptr;
     instanceCI.flags = 0;
+#if defined(__APPLE__)
+    instanceCI.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
+#endif
     instanceCI.pApplicationInfo = &ai;
     instanceCI.enabledLayerCount = static_cast<uint32_t>(activeInstanceLayers.size());
     instanceCI.ppEnabledLayerNames = activeInstanceLayers.data();
@@ -355,6 +364,14 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId syste
                 continue;
             else
                 activeDeviceExtensions.push_back(requestExtension.c_str());
+            break;
+        }
+    }
+    // A portability driver implements a subset of Vulkan, and an application must enable VK_KHR_portability_subset on any device
+    // that offers it. The name is spelled out because its macro is in vulkan_beta.h.
+    for (const VkExtensionProperties &extensionProperty : deviceExtensionProperties) {
+        if (strcmp(extensionProperty.extensionName, "VK_KHR_portability_subset") == 0 && !IsStringInVector(activeDeviceExtensions, "VK_KHR_portability_subset")) {
+            activeDeviceExtensions.push_back("VK_KHR_portability_subset");
             break;
         }
     }
