@@ -10,9 +10,19 @@ on:
 #   workflow_dispatch:
 
 # Every chapter uses the same Android Gradle Plugin, Gradle and OpenXR loader
-# versions. The 'dependencies' job downloads them once and saves the Gradle
-# user home to the GitHub Actions cache; the matrix jobs restore it instead of
-# each fetching everything from Maven again.
+# versions. The 'dependencies' job downloads them once and saves them to the
+# GitHub Actions cache; the matrix jobs restore that cache instead of each
+# fetching everything from Maven again.
+#
+# The cache key is a hash of the Gradle build files. When they change, the
+# restore-keys fallback starts from the most recent previous cache, so Gradle
+# only downloads what's new instead of everything (Maven Central rate limits
+# GitHub-hosted runners).
+env:
+  GRADLE_CACHE_PATHS: |
+    ~/.gradle/caches/modules-2
+    ~/.gradle/wrapper
+
 jobs:
   dependencies:
     name: Android Gradle Dependencies
@@ -20,20 +30,34 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+      - name: Gradle cache
+        uses: actions/cache@v6
         with:
-          # Open-source (MIT) cache provider. The cache key is a hash of the
-          # Gradle build files, so every job in a run uses the same key.
-          cache-provider: basic
-          # By default only the default branch writes the cache. This job has to
-          # write it on pull requests too, so the matrix jobs below can restore it.
-          cache-read-only: false
+          path: ${{ env.GRADLE_CACHE_PATHS }}
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
       - name: Download dependencies
         run: |
+          set -o pipefail
           cd Chapter1
           chmod 755 gradlew
-          ./gradlew assembleDebug
+          # Retry only when a Maven repository rate limited us. Gradle keeps what
+          # it already downloaded, so each attempt fetches only what's missing.
+          for attempt in 1 2 3; do
+            if ./gradlew assembleDebug 2>&1 | tee "${RUNNER_TEMP}/gradle.log"; then
+              exit 0
+            fi
+            if [ "${attempt}" -eq 3 ] || ! grep -q "Received status code 429" "${RUNNER_TEMP}/gradle.log"; then
+              exit 1
+            fi
+            echo "::warning::Rate limited by a Maven repository (attempt ${attempt}), retrying in $((attempt * 60))s"
+            sleep $((attempt * 60))
+          done
+      - name: Prepare Gradle cache for saving
+        run: |
+          (cd Chapter1 && ./gradlew --stop)
+          rm -f ~/.gradle/caches/modules-2/modules-2.lock ~/.gradle/caches/modules-2/gc.properties
 
   build:
     name: Android Build
@@ -55,13 +79,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+      - name: Restore Gradle cache
+        # Read-only: restore what the 'dependencies' job saved without each
+        # matrix job saving its own copy.
+        uses: actions/cache/restore@v6
         with:
-          cache-provider: basic
-          # Restore the cache written by the 'dependencies' job without each
-          # matrix job saving its own copy.
-          cache-read-only: true
+          path: ${{ env.GRADLE_CACHE_PATHS }}
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
       - name: Build ${{ matrix.chapter }} using ${{ matrix.graphics }} on ${{ matrix.os }}
         run: |
           echo "Building ${{ matrix.chapter }} using ${{ matrix.graphics }} on ${{ matrix.os }} ${{ github.ref_name }}"
