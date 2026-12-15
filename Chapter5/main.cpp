@@ -170,6 +170,7 @@ private:
 #endif
             // XR_DOCS_TAG_BEGIN_handTrackingExtensions
             m_instanceExtensions.push_back(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
+            m_instanceExtensions.push_back(XR_EXT_HAND_JOINTS_MOTION_RANGE_EXTENSION_NAME);
             m_instanceExtensions.push_back(XR_EXT_HAND_INTERACTION_EXTENSION_NAME);
             // XR_DOCS_TAG_END_handTrackingExtensions
 #if XR_DOCS_CHAPTER_VERSION == XR_DOCS_CHAPTER_5_2
@@ -928,7 +929,10 @@ private:
                 motionRangeInfo.handJointsMotionRange = Unobstructed
                                                             ? XR_HAND_JOINTS_MOTION_RANGE_UNOBSTRUCTED_EXT
                                                             : XR_HAND_JOINTS_MOTION_RANGE_CONFORMING_TO_CONTROLLER_EXT;
-                XrHandJointsLocateInfoEXT locateInfo{XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT, &motionRangeInfo};
+                XrHandJointsLocateInfoEXT locateInfo{XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT};
+                if (IsStringInVector(m_activeInstanceExtensions, XR_EXT_HAND_JOINTS_MOTION_RANGE_EXTENSION_NAME)) {
+                    locateInfo.next = &motionRangeInfo;
+                }
                 locateInfo.baseSpace = m_localSpace;
                 locateInfo.time = predictedTime;
 
