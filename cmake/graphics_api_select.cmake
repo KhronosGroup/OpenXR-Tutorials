@@ -11,7 +11,7 @@ set(XR_TUTORIAL_GRAPHICS_API
 )
 
 if(DEFINED ENV{GFX})
-    message(STATUS, "Overriding graphics api: " $ENV{GFX})
+    message(STATUS "Overriding graphics api: " $ENV{GFX})
     set_property(CACHE XR_TUTORIAL_GRAPHICS_API PROPERTY VALUE $ENV{GFX})
 endif()
 
