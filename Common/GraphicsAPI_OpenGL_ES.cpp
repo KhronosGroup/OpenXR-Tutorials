@@ -20,7 +20,7 @@ void (*GetExtension(const char *functionName))() { return eglGetProcAddress(func
 
 #pragma region PiplineHelpers
 
-GLenum GetGLTextureTarget(const GraphicsAPI::ImageCreateInfo &imageCI) {
+GLenum GetGLTextureTarget(const GraphicsAPIBase::ImageCreateInfo &imageCI) {
     GLenum target = 0;
     if (imageCI.dimension == 1) {
         if (imageCI.arrayLayers > 1) {
@@ -59,30 +59,30 @@ GLenum GetGLTextureTarget(const GraphicsAPI::ImageCreateInfo &imageCI) {
     return target;
 }
 
-GLint ToGLFilter(GraphicsAPI::SamplerCreateInfo::Filter filter) {
+GLint ToGLFilter(GraphicsAPIBase::SamplerCreateInfo::Filter filter) {
     switch (filter) {
-    case GraphicsAPI::SamplerCreateInfo::Filter::NEAREST:
+    case GraphicsAPIBase::SamplerCreateInfo::Filter::NEAREST:
         return GL_NEAREST;
-    case GraphicsAPI::SamplerCreateInfo::Filter::LINEAR:
+    case GraphicsAPIBase::SamplerCreateInfo::Filter::LINEAR:
         return GL_LINEAR;
     default:
         return 0;
     }
 };
-GLint ToGLFilterMipmap(GraphicsAPI::SamplerCreateInfo::Filter filter, GraphicsAPI::SamplerCreateInfo::MipmapMode mipmapMode) {
+GLint ToGLFilterMipmap(GraphicsAPIBase::SamplerCreateInfo::Filter filter, GraphicsAPIBase::SamplerCreateInfo::MipmapMode mipmapMode) {
     switch (filter) {
-    case GraphicsAPI::SamplerCreateInfo::Filter::NEAREST: {
-        if (mipmapMode == GraphicsAPI::SamplerCreateInfo::MipmapMode::NEAREST)
+    case GraphicsAPIBase::SamplerCreateInfo::Filter::NEAREST: {
+        if (mipmapMode == GraphicsAPIBase::SamplerCreateInfo::MipmapMode::NEAREST)
             return GL_NEAREST_MIPMAP_LINEAR;
-        else if (mipmapMode == GraphicsAPI::SamplerCreateInfo::MipmapMode::LINEAR)
+        else if (mipmapMode == GraphicsAPIBase::SamplerCreateInfo::MipmapMode::LINEAR)
             return GL_NEAREST_MIPMAP_NEAREST;
         else
             return GL_NEAREST;
     }
-    case GraphicsAPI::SamplerCreateInfo::Filter::LINEAR: {
-        if (mipmapMode == GraphicsAPI::SamplerCreateInfo::MipmapMode::NEAREST)
+    case GraphicsAPIBase::SamplerCreateInfo::Filter::LINEAR: {
+        if (mipmapMode == GraphicsAPIBase::SamplerCreateInfo::MipmapMode::NEAREST)
             return GL_LINEAR_MIPMAP_LINEAR;
-        else if (mipmapMode == GraphicsAPI::SamplerCreateInfo::MipmapMode::LINEAR)
+        else if (mipmapMode == GraphicsAPIBase::SamplerCreateInfo::MipmapMode::LINEAR)
             return GL_LINEAR_MIPMAP_NEAREST;
         else
             return GL_LINEAR;
@@ -91,187 +91,187 @@ GLint ToGLFilterMipmap(GraphicsAPI::SamplerCreateInfo::Filter filter, GraphicsAP
         return 0;
     }
 };
-GLint ToGLAddressMode(GraphicsAPI::SamplerCreateInfo::AddressMode mode) {
+GLint ToGLAddressMode(GraphicsAPIBase::SamplerCreateInfo::AddressMode mode) {
     switch (mode) {
-    case GraphicsAPI::SamplerCreateInfo::AddressMode::REPEAT:
+    case GraphicsAPIBase::SamplerCreateInfo::AddressMode::REPEAT:
         return GL_REPEAT;
-    case GraphicsAPI::SamplerCreateInfo::AddressMode::MIRRORED_REPEAT:
+    case GraphicsAPIBase::SamplerCreateInfo::AddressMode::MIRRORED_REPEAT:
         return GL_MIRRORED_REPEAT;
-    case GraphicsAPI::SamplerCreateInfo::AddressMode::CLAMP_TO_EDGE:
+    case GraphicsAPIBase::SamplerCreateInfo::AddressMode::CLAMP_TO_EDGE:
         return GL_CLAMP_TO_EDGE;
-    case GraphicsAPI::SamplerCreateInfo::AddressMode::CLAMP_TO_BORDER:
+    case GraphicsAPIBase::SamplerCreateInfo::AddressMode::CLAMP_TO_BORDER:
         return GL_CLAMP_TO_BORDER;
-    case GraphicsAPI::SamplerCreateInfo::AddressMode::MIRROR_CLAMP_TO_EDGE:
+    case GraphicsAPIBase::SamplerCreateInfo::AddressMode::MIRROR_CLAMP_TO_EDGE:
         return 0;  // GL_MIRROR_CLAMP_TO_EDGE // None for ES
     default:
         return 0;
     }
 };
 
-inline GLenum ToGLTopology(GraphicsAPI::PrimitiveTopology topology) {
+inline GLenum ToGLTopology(GraphicsAPIBase::PrimitiveTopology topology) {
     switch (topology) {
-    case GraphicsAPI::PrimitiveTopology::POINT_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::POINT_LIST:
         return GL_POINTS;
-    case GraphicsAPI::PrimitiveTopology::LINE_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::LINE_LIST:
         return GL_LINES;
-    case GraphicsAPI::PrimitiveTopology::LINE_STRIP:
+    case GraphicsAPIBase::PrimitiveTopology::LINE_STRIP:
         return GL_LINE_STRIP;
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_LIST:
         return GL_TRIANGLES;
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_STRIP:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_STRIP:
         return GL_TRIANGLE_STRIP;
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_FAN:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_FAN:
         return GL_TRIANGLE_FAN;
     default:
         return 0;
     }
 };
-/*inline GLenum ToGLPolygonMode(GraphicsAPI::PolygonMode polygonMode) {
+/*inline GLenum ToGLPolygonMode(GraphicsAPIBase::PolygonMode polygonMode) {
     switch (polygonMode) {
-        case GraphicsAPI::PolygonMode::FILL:
+        case GraphicsAPIBase::PolygonMode::FILL:
             return GL_FILL;
-        case GraphicsAPI::PolygonMode::LINE:
+        case GraphicsAPIBase::PolygonMode::LINE:
             return GL_LINE;
-        case GraphicsAPI::PolygonMode::POINT:
+        case GraphicsAPIBase::PolygonMode::POINT:
             return GL_POINT;
         default:
             return 0;
     }
 };*/
 // None for ES
-inline GLenum ToGLCullMode(GraphicsAPI::CullMode cullMode) {
+inline GLenum ToGLCullMode(GraphicsAPIBase::CullMode cullMode) {
     switch (cullMode) {
-    case GraphicsAPI::CullMode::NONE:
+    case GraphicsAPIBase::CullMode::NONE:
         return GL_BACK;
-    case GraphicsAPI::CullMode::FRONT:
+    case GraphicsAPIBase::CullMode::FRONT:
         return GL_FRONT;
-    case GraphicsAPI::CullMode::BACK:
+    case GraphicsAPIBase::CullMode::BACK:
         return GL_BACK;
-    case GraphicsAPI::CullMode::FRONT_AND_BACK:
+    case GraphicsAPIBase::CullMode::FRONT_AND_BACK:
         return GL_FRONT_AND_BACK;
     default:
         return 0;
     }
 }
-inline GLenum ToGLCompareOp(GraphicsAPI::CompareOp op) {
+inline GLenum ToGLCompareOp(GraphicsAPIBase::CompareOp op) {
     switch (op) {
-    case GraphicsAPI::CompareOp::NEVER:
+    case GraphicsAPIBase::CompareOp::NEVER:
         return GL_NEVER;
-    case GraphicsAPI::CompareOp::LESS:
+    case GraphicsAPIBase::CompareOp::LESS:
         return GL_LESS;
-    case GraphicsAPI::CompareOp::EQUAL:
+    case GraphicsAPIBase::CompareOp::EQUAL:
         return GL_EQUAL;
-    case GraphicsAPI::CompareOp::LESS_OR_EQUAL:
+    case GraphicsAPIBase::CompareOp::LESS_OR_EQUAL:
         return GL_LEQUAL;
-    case GraphicsAPI::CompareOp::GREATER:
+    case GraphicsAPIBase::CompareOp::GREATER:
         return GL_GREATER;
-    case GraphicsAPI::CompareOp::NOT_EQUAL:
+    case GraphicsAPIBase::CompareOp::NOT_EQUAL:
         return GL_NOTEQUAL;
-    case GraphicsAPI::CompareOp::GREATER_OR_EQUAL:
+    case GraphicsAPIBase::CompareOp::GREATER_OR_EQUAL:
         return GL_GEQUAL;
-    case GraphicsAPI::CompareOp::ALWAYS:
+    case GraphicsAPIBase::CompareOp::ALWAYS:
         return GL_ALWAYS;
     default:
         return 0;
     }
 };
-inline GLenum ToGLStencilCompareOp(GraphicsAPI::StencilOp op) {
+inline GLenum ToGLStencilCompareOp(GraphicsAPIBase::StencilOp op) {
     switch (op) {
-    case GraphicsAPI::StencilOp::KEEP:
+    case GraphicsAPIBase::StencilOp::KEEP:
         return GL_KEEP;
-    case GraphicsAPI::StencilOp::ZERO:
+    case GraphicsAPIBase::StencilOp::ZERO:
         return GL_ZERO;
-    case GraphicsAPI::StencilOp::REPLACE:
+    case GraphicsAPIBase::StencilOp::REPLACE:
         return GL_REPLACE;
-    case GraphicsAPI::StencilOp::INCREMENT_AND_CLAMP:
+    case GraphicsAPIBase::StencilOp::INCREMENT_AND_CLAMP:
         return GL_INCR;
-    case GraphicsAPI::StencilOp::DECREMENT_AND_CLAMP:
+    case GraphicsAPIBase::StencilOp::DECREMENT_AND_CLAMP:
         return GL_DECR;
-    case GraphicsAPI::StencilOp::INVERT:
+    case GraphicsAPIBase::StencilOp::INVERT:
         return GL_INVERT;
-    case GraphicsAPI::StencilOp::INCREMENT_AND_WRAP:
+    case GraphicsAPIBase::StencilOp::INCREMENT_AND_WRAP:
         return GL_INCR_WRAP;
-    case GraphicsAPI::StencilOp::DECREMENT_AND_WRAP:
+    case GraphicsAPIBase::StencilOp::DECREMENT_AND_WRAP:
         return GL_DECR_WRAP;
     default:
         return 0;
     }
 };
-inline GLenum ToGLBlendFactor(GraphicsAPI::BlendFactor factor) {
+inline GLenum ToGLBlendFactor(GraphicsAPIBase::BlendFactor factor) {
     switch (factor) {
-    case GraphicsAPI::BlendFactor::ZERO:
+    case GraphicsAPIBase::BlendFactor::ZERO:
         return GL_ZERO;
-    case GraphicsAPI::BlendFactor::ONE:
+    case GraphicsAPIBase::BlendFactor::ONE:
         return GL_ONE;
-    case GraphicsAPI::BlendFactor::SRC_COLOR:
+    case GraphicsAPIBase::BlendFactor::SRC_COLOR:
         return GL_SRC_COLOR;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_SRC_COLOR:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_COLOR:
         return GL_ONE_MINUS_SRC_COLOR;
-    case GraphicsAPI::BlendFactor::DST_COLOR:
+    case GraphicsAPIBase::BlendFactor::DST_COLOR:
         return GL_DST_COLOR;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_DST_COLOR:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_DST_COLOR:
         return GL_ONE_MINUS_DST_COLOR;
-    case GraphicsAPI::BlendFactor::SRC_ALPHA:
+    case GraphicsAPIBase::BlendFactor::SRC_ALPHA:
         return GL_SRC_ALPHA;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_SRC_ALPHA:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_ALPHA:
         return GL_ONE_MINUS_SRC_ALPHA;
-    case GraphicsAPI::BlendFactor::DST_ALPHA:
+    case GraphicsAPIBase::BlendFactor::DST_ALPHA:
         return GL_DST_ALPHA;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_DST_ALPHA:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_DST_ALPHA:
         return GL_ONE_MINUS_DST_ALPHA;
     default:
         return 0;
     }
 };
-inline GLenum ToGLBlendOp(GraphicsAPI::BlendOp op) {
+inline GLenum ToGLBlendOp(GraphicsAPIBase::BlendOp op) {
     switch (op) {
-    case GraphicsAPI::BlendOp::ADD:
+    case GraphicsAPIBase::BlendOp::ADD:
         return GL_FUNC_ADD;
-    case GraphicsAPI::BlendOp::SUBTRACT:
+    case GraphicsAPIBase::BlendOp::SUBTRACT:
         return GL_FUNC_SUBTRACT;
-    case GraphicsAPI::BlendOp::REVERSE_SUBTRACT:
+    case GraphicsAPIBase::BlendOp::REVERSE_SUBTRACT:
         return GL_FUNC_REVERSE_SUBTRACT;
-    case GraphicsAPI::BlendOp::MIN:
+    case GraphicsAPIBase::BlendOp::MIN:
         return GL_MIN;
-    case GraphicsAPI::BlendOp::MAX:
+    case GraphicsAPIBase::BlendOp::MAX:
         return GL_MAX;
     default:
         return 0;
     }
 };
-/*inline GLenum ToGLLogicOp(GraphicsAPI::LogicOp op) {
+/*inline GLenum ToGLLogicOp(GraphicsAPIBase::LogicOp op) {
     switch (op) {
-    case GraphicsAPI::LogicOp::CLEAR:
+    case GraphicsAPIBase::LogicOp::CLEAR:
         return GL_CLEAR;
-    case GraphicsAPI::LogicOp::AND:
+    case GraphicsAPIBase::LogicOp::AND:
         return GL_AND;
-    case GraphicsAPI::LogicOp::AND_REVERSE:
+    case GraphicsAPIBase::LogicOp::AND_REVERSE:
         return GL_AND_REVERSE;
-    case GraphicsAPI::LogicOp::COPY:
+    case GraphicsAPIBase::LogicOp::COPY:
         return GL_COPY;
-    case GraphicsAPI::LogicOp::AND_INVERTED:
+    case GraphicsAPIBase::LogicOp::AND_INVERTED:
         return GL_AND_INVERTED;
-    case GraphicsAPI::LogicOp::NO_OP:
+    case GraphicsAPIBase::LogicOp::NO_OP:
         return GL_NOOP;
-    case GraphicsAPI::LogicOp::XOR:
+    case GraphicsAPIBase::LogicOp::XOR:
         return GL_XOR;
-    case GraphicsAPI::LogicOp::OR:
+    case GraphicsAPIBase::LogicOp::OR:
         return GL_OR;
-    case GraphicsAPI::LogicOp::NOR:
+    case GraphicsAPIBase::LogicOp::NOR:
         return GL_NOR;
-    case GraphicsAPI::LogicOp::EQUIVALENT:
+    case GraphicsAPIBase::LogicOp::EQUIVALENT:
         return GL_EQUIV;
-    case GraphicsAPI::LogicOp::INVERT:
+    case GraphicsAPIBase::LogicOp::INVERT:
         return GL_INVERT;
-    case GraphicsAPI::LogicOp::OR_REVERSE:
+    case GraphicsAPIBase::LogicOp::OR_REVERSE:
         return GL_OR_REVERSE;
-    case GraphicsAPI::LogicOp::COPY_INVERTED:
+    case GraphicsAPIBase::LogicOp::COPY_INVERTED:
         return GL_COPY_INVERTED;
-    case GraphicsAPI::LogicOp::OR_INVERTED:
+    case GraphicsAPIBase::LogicOp::OR_INVERTED:
         return GL_OR_INVERTED;
-    case GraphicsAPI::LogicOp::NAND:
+    case GraphicsAPIBase::LogicOp::NAND:
         return GL_NAND;
-    case GraphicsAPI::LogicOp::SET:
+    case GraphicsAPIBase::LogicOp::SET:
         return GL_SET;
     default:
         return 0;

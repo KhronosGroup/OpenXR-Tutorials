@@ -368,7 +368,7 @@ Here, we've filled out the :openxr_ref:`XrSwapchainCreateInfo` structure. The ``
 
 Then, we set the values for ``faceCount``, ``arraySize`` and ``mipCount``. ``faceCount`` describes the number of faces in the image and is used for creating cubemap textures. ``arraySize`` describes the number of layers in an image. Here, we used ``1``, as we have separate swapchains per view/eye. If your graphics API supports multiview rendering (See :ref:`Chapter 6.1<6.1 Multiview rendering>`.), you could pass ``2`` and have a 2D image array. ``mipCount`` describes the number of texture detail levels; this is useful when using the swapchain image as a sampled image in a shader. Finally, we set the format. Here, we asked our ``GraphicsAPI_...`` class to pick a suitable format for the swapchain from the enumerated formats we acquired earlier.
 
-Here is the code for ``GraphicsAPI::SelectSwapchainFormat()``:
+Here is the code for ``GraphicsAPIBase::SelectSwapchainFormat()``:
 
 .. literalinclude:: ../Common/GraphicsAPI.cpp
 	:language: cpp
@@ -377,7 +377,7 @@ Here is the code for ``GraphicsAPI::SelectSwapchainFormat()``:
 
 *The above code is an excerpt from Common/GraphicsAPI.cpp*
 
-The functions each call a pure virtual method called ``GraphicsAPI::SelectColorSwapchainFormat()`` and ``GraphicsAPI::SelectDepthSwapchainFormat()`` respectively, which each class implements. It returns an array of API-specific formats that the GraphicsAPI library supports.
+The functions each call a pure virtual method called ``GraphicsAPIBase::SelectColorSwapchainFormat()`` and ``GraphicsAPIBase::SelectDepthSwapchainFormat()`` respectively, which each class implements. It returns an array of API-specific formats that the GraphicsAPI library supports.
 
 .. only:: d3d11
 
@@ -441,7 +441,7 @@ The same process is repeated for the depth swapchain.
 3.1.4 Enumerate Swapchain Images
 ================================
 
-Now that we have created the swapchain, we need to get access to its images. We first call :openxr_ref:`xrEnumerateSwapchainImages` to get the count of the images in the swapchain. Next, we set up an array of structures to store the images from the :openxr_ref:`XrSwapchain`. In this tutorial, this array of structures, which stores the swapchains images, is stored in the ``GraphicsAPI_...`` class. We use the :openxr_ref:`XrSwapchain` handle as the key to an ``std::unordered_map`` to get the type and the images relating to the swapchain. They are stored inside the ``GraphicsAPI_...`` class, because OpenXR will return to the application an array of structures that contain the API-specific handles to the swapchain images. ``GraphicsAPI::AllocateSwapchainImageData()`` is a virtual method implemented by each graphics API, which stores the type and resizes an API-specific ``std::vector<XrSwapchainImage...KHR>`` and returns a pointer to the first element in that array casting it to a :openxr_ref:`XrSwapchainImageBaseHeader` pointer.
+Now that we have created the swapchain, we need to get access to its images. We first call :openxr_ref:`xrEnumerateSwapchainImages` to get the count of the images in the swapchain. Next, we set up an array of structures to store the images from the :openxr_ref:`XrSwapchain`. In this tutorial, this array of structures, which stores the swapchains images, is stored in the ``GraphicsAPI_...`` class. We use the :openxr_ref:`XrSwapchain` handle as the key to an ``std::unordered_map`` to get the type and the images relating to the swapchain. They are stored inside the ``GraphicsAPI_...`` class, because OpenXR will return to the application an array of structures that contain the API-specific handles to the swapchain images. ``GraphicsAPIBase::AllocateSwapchainImageData()`` is a virtual method implemented by each graphics API, which stores the type and resizes an API-specific ``std::vector<XrSwapchainImage...KHR>`` and returns a pointer to the first element in that array casting it to a :openxr_ref:`XrSwapchainImageBaseHeader` pointer.
 The same process is repeated for the depth swapchain.
 
 Copy and append the following code into the for loop of the ``CreateSwapchains()`` method.
@@ -452,7 +452,7 @@ Copy and append the following code into the for loop of the ``CreateSwapchains()
 	:end-before: XR_DOCS_TAG_END_EnumerateSwapchainImages
 	:dedent: 12
 
-Below is an excerpt of the ``GraphicsAPI::AllocateSwapchainImageData()`` method and the ``XrSwapchainImage...KHR`` structure relating to your chosen graphics API.
+Below is an excerpt of the ``GraphicsAPIBase::AllocateSwapchainImageData()`` method and the ``XrSwapchainImage...KHR`` structure relating to your chosen graphics API.
 
 .. only:: d3d11
 
@@ -567,7 +567,7 @@ Below is an excerpt of the ``GraphicsAPI::AllocateSwapchainImageData()`` method 
 3.1.5 Create the Swapchain Image Views
 ======================================
 
-Now, we create the image views: one per image in the color and depth :openxr_ref:`XrSwapchain` s. In this tutorial, we have a ``GraphicsAPI::ImageViewCreateInfo`` structure and virtual method ``GraphicsAPI::CreateImageView()`` that creates the API-specific objects. We create swapchain image views of both the color and depth swapchains.
+Now, we create the image views: one per image in the color and depth :openxr_ref:`XrSwapchain` s. In this tutorial, we have a ``GraphicsAPIBase::ImageViewCreateInfo`` structure and virtual method ``GraphicsAPIBase::CreateImageView()`` that creates the API-specific objects. We create swapchain image views of both the color and depth swapchains.
 
 Append the following code into the for loop of the ``CreateSwapchains()`` method.
 
@@ -577,7 +577,7 @@ Append the following code into the for loop of the ``CreateSwapchains()`` method
 	:end-before: XR_DOCS_TAG_END_CreateImageViews
 	:dedent: 12
 
-Each graphics API overrides the virtual function ``GraphicsAPI::GetSwapchainImage()``, which returns an API-specific handle to the image, which is cast to a ``void *``.
+Each graphics API overrides the virtual function ``GraphicsAPIBase::GetSwapchainImage()``, which returns an API-specific handle to the image, which is cast to a ``void *``.
 
 .. only:: d3d11
 
@@ -648,7 +648,7 @@ For the color and depth image views, we use the previously stored color/depth im
 3.1.6 Destroy the Swapchain
 ===========================
 
-When the main render loop has finished and the application is shutting down, we need to destroy our created :openxr_ref:`XrSwapchain` s. This is done by calling :openxr_ref:`xrDestroySwapchain` passing the :openxr_ref:`XrSwapchain` as a parameter. It will return ``XR_SUCCESS`` if successful. At the same time, we destroy all of the image views (both color and depth) by calling ``GraphicsAPI::DestroyImageView()`` and freeing all the allocated swapchain image data with ``GraphicsAPI::FreeSwapchainImageData()``.
+When the main render loop has finished and the application is shutting down, we need to destroy our created :openxr_ref:`XrSwapchain` s. This is done by calling :openxr_ref:`xrDestroySwapchain` passing the :openxr_ref:`XrSwapchain` as a parameter. It will return ``XR_SUCCESS`` if successful. At the same time, we destroy all of the image views (both color and depth) by calling ``GraphicsAPIBase::DestroyImageView()`` and freeing all the allocated swapchain image data with ``GraphicsAPIBase::FreeSwapchainImageData()``.
 
 .. literalinclude:: ../Chapter3/main.cpp
 	:language: cpp
@@ -1011,7 +1011,7 @@ After we have waited for the swapchain images, but before releasing it, we fill 
 
 We can now fill out the :openxr_ref:`XrCompositionLayerProjectionView` using the ``pose`` and ``fov`` from the associated :openxr_ref:`XrView`. For the :openxr_ref:`XrSwapchainSubImage` member, we assign the color ``swapchain`` used, the ``offset`` and ``extent`` of the render area and ``imageArrayIndex``. If you are using multiview rendering and your single swapchain is comprised of 2D Array images, where each subresource layer in the image relates to a view, you can use ``imageArrayIndex`` to specify the subresource layer of the image used in the rendering of this view. (See :ref:`Chapter 6.1<6.1 Multiview rendering>`).
 
-After filling out the :openxr_ref:`XrCompositionLayerProjectionView` structure, we can use this tutorial's ``GraphicsAPI`` to clear the images as a very simple test. We first call ``GraphicsAPI::BeginRendering()`` to setup any API-specific objects needed for rendering. Next, we call ``GraphicsAPI::ClearColor()`` taking the created color image view from the color swapchain image; note here that we use different clear colors depending on whether our environment blend mode is opaque or otherwise. We also clear our depth image view, which was created from the depth swapchain image, with ``GraphicsAPI::ClearDepth()``. Finally, we call ``GraphicsAPI::EndRendering()`` to finish the rendering. This function will submit the work to the GPU and wait for it to be completed.
+After filling out the :openxr_ref:`XrCompositionLayerProjectionView` structure, we can use this tutorial's ``GraphicsAPIBase`` to clear the images as a very simple test. We first call ``GraphicsAPIBase::BeginRendering()`` to setup any API-specific objects needed for rendering. Next, we call ``GraphicsAPIBase::ClearColor()`` taking the created color image view from the color swapchain image; note here that we use different clear colors depending on whether our environment blend mode is opaque or otherwise. We also clear our depth image view, which was created from the depth swapchain image, with ``GraphicsAPIBase::ClearDepth()``. Finally, we call ``GraphicsAPIBase::EndRendering()`` to finish the rendering. This function will submit the work to the GPU and wait for it to be completed.
 
 Now, we have rendered both views and exited the loop.
 
@@ -1023,7 +1023,7 @@ We should now have clear colors rendered to each view in your XR system. From he
 3.3 Rendering Cuboids
 *********************
 
-Now that we have a clear color and depth working, we can now start to render geometry in our scene. We will use ``GraphicsAPI`` to create vertex, index and uniform/constant buffers along with shaders and a pipeline to render some cuboids representing the floor and a table surface.
+Now that we have a clear color and depth working, we can now start to render geometry in our scene. We will use ``GraphicsAPIBase`` to create vertex, index and uniform/constant buffers along with shaders and a pipeline to render some cuboids representing the floor and a table surface.
 
 Update the methods and members in the class. Copy the highlighted code:
 
@@ -1165,7 +1165,7 @@ In ``main.cpp``, add the following code under the current header include stateme
 	:end-before: XR_DOCS_TAG_END_include_linear_algebra
 	:dedent: 0
 
-Now, we will need to set up all of our rendering resources for our scene. This consists of a vertex/index buffer-pair that holds the geometry data for a cube and a uniform/constant buffer large enough to hold multiple instances of our ``CameraConstants`` struct. We use ``GraphicsAPI::CreateBuffer()`` to create and upload our data to the GPU.
+Now, we will need to set up all of our rendering resources for our scene. This consists of a vertex/index buffer-pair that holds the geometry data for a cube and a uniform/constant buffer large enough to hold multiple instances of our ``CameraConstants`` struct. We use ``GraphicsAPIBase::CreateBuffer()`` to create and upload our data to the GPU.
 
 Above ``void CreateResources()`` add the following code defining ``CameraConstants`` and an array of :openxr_ref:`XrVector4f` normals:
 
@@ -1183,7 +1183,7 @@ Copy the following code into ``CreateResources()``:
 	:end-before: XR_DOCS_TAG_END_CreateResources1_1
 	:dedent: 0
 
-Now, we will add the code to load and create our shaders with ``GraphicsAPI::CreateShader()``. Copy the following code into ``CreateResources()``:
+Now, we will add the code to load and create our shaders with ``GraphicsAPIBase::CreateShader()``. Copy the following code into ``CreateResources()``:
 
 .. only:: opengl
 
@@ -1237,7 +1237,7 @@ Now, we will add the code to load and create our shaders with ``GraphicsAPI::Cre
 		:end-before: XR_DOCS_TAG_END_CreateResources2_D3D
 		:dedent: 8
 
-Now we'll combine the shaders, the vertex input layout, and the rendering state for drawing a solid cube, into a pipeline object using ``GraphicsAPI::CreatePipeline()``. Add the following code to ``CreateResources()``:
+Now we'll combine the shaders, the vertex input layout, and the rendering state for drawing a solid cube, into a pipeline object using ``GraphicsAPIBase::CreatePipeline()``. Add the following code to ``CreateResources()``:
 
 .. literalinclude:: ../Chapter3/main.cpp
 	:language: cpp
@@ -1245,7 +1245,7 @@ Now we'll combine the shaders, the vertex input layout, and the rendering state 
 	:end-before: XR_DOCS_TAG_END_CreateResources3
 	:dedent: 8
 
-To destroy the resources, add this code into ``DestroyResources()``, which use the corresponding ``GraphicsAPI::Destroy...()`` methods:
+To destroy the resources, add this code into ``DestroyResources()``, which use the corresponding ``GraphicsAPIBase::Destroy...()`` methods:
 
 .. literalinclude:: ../Chapter3/main.cpp
 	:language: cpp

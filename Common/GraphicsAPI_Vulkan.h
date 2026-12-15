@@ -8,7 +8,7 @@
 #include <GraphicsAPI.h>
 
 #if defined(XR_USE_GRAPHICS_API_VULKAN)
-class GraphicsAPI_Vulkan : public GraphicsAPI {
+class GraphicsAPI_Vulkan : public GraphicsAPIBase {
 public:
     GraphicsAPI_Vulkan();
     GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId systemId);

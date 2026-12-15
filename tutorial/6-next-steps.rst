@@ -269,7 +269,7 @@ With the swapchains correctly set up, we now need to update our resources for re
 	:dedent: 4
 	:emphasize-lines: 2, 3
 
-Because of the larger size of the camera constant/uniform buffer, we need to align the size of the structure, so that it's compatible with the graphics API. We use ``GraphicsAPI::AlignSizeForUniformBuffer()`` to align up the size when creating the buffer.
+Because of the larger size of the camera constant/uniform buffer, we need to align the size of the structure, so that it's compatible with the graphics API. We use ``GraphicsAPIBase::AlignSizeForUniformBuffer()`` to align up the size when creating the buffer.
 
 .. literalinclude:: ../Chapter6_1_Multiview/Chapter6/main.cpp
 	:language: cpp
@@ -345,7 +345,7 @@ Finally, we update the ``PipelineCreateInfo`` struct with the updated member nam
 	:dedent: 8
 	:emphasize-lines: 10, 11, 15
 
-After the swapchain and resource creation, we need to update our rendering code. In ``RenderCuboid()``, we do the same matrix multiplication for both eye views, and use ``GraphicsAPI::AlignSizeForUniformBuffer()`` to calculate the correct offset in to buffer containing the constant/uniform buffers. The ``DrawIndexed()`` call is modified so that for D3D11 only we do instance rendering.
+After the swapchain and resource creation, we need to update our rendering code. In ``RenderCuboid()``, we do the same matrix multiplication for both eye views, and use ``GraphicsAPIBase::AlignSizeForUniformBuffer()`` to calculate the correct offset in to buffer containing the constant/uniform buffers. The ``DrawIndexed()`` call is modified so that for D3D11 only we do instance rendering.
 
 .. literalinclude:: ../Chapter6_1_Multiview/Chapter6/main.cpp
 	:language: cpp
@@ -455,7 +455,7 @@ In this section, we describe some of the background changes to the shaders and `
 
 Note: ``GraphicsAPI`` is by no means production-ready code or reflective of good practice with specific APIs. It is there solely to provide working samples in this tutorial, and demonstrate some basic rendering and interaction with OpenXR.
 
-This tutorial uses polymorphic classes; ``GraphicsAPI_...`` derives from the base ``GraphicsAPI`` class. The derived class is based on your graphics API selection. Include both the header and cpp files for both ``GraphicsAPI`` and ``GraphicsAPI...``. ``GraphicsAPI.h`` includes the headers and macros needed to set up your platform and graphics API. Below are code snippets that show how to set up the ``XR_USE_PLATFORM_...`` and ``XR_USE_GRAPHICS_API_...`` macros for your platform along with any relevant headers. In the first code block, there's also a reference to ``XR_TUTORIAL_USE_...`` which we set up the ``CMakeLists.txt`` . This tutorial demonstrates all five graphics APIs.
+This tutorial uses polymorphic classes; ``GraphicsAPI_...`` derives from the base ``GraphicsAPIBase`` class. The derived class is based on your graphics API selection. Include both the header and cpp files for both ``GraphicsAPI`` and ``GraphicsAPI...``. ``GraphicsAPI.h`` includes the headers and macros needed to set up your platform and graphics API. Below are code snippets that show how to set up the ``XR_USE_PLATFORM_...`` and ``XR_USE_GRAPHICS_API_...`` macros for your platform along with any relevant headers. In the first code block, there's also a reference to ``XR_TUTORIAL_USE_...`` which we set up the ``CMakeLists.txt`` . This tutorial demonstrates all five graphics APIs.
 
 The code below is an example of how you might implement the inclusion and definition of the relevant graphics API header along with the ``XR_USE_PLATFORM_...`` and ``XR_USE_GRAPHICS_API_...`` macros.
 

@@ -35,7 +35,7 @@ static void WindowUpdate() {
     }
 }
 
-GraphicsAPI *graphicsAPI = nullptr;
+GraphicsAPIBase *graphicsAPI = nullptr;
 GraphicsAPI_Type apiType = D3D12;
 int64_t swapchainFormat = 0;
 void *vertexBuffer = nullptr;
@@ -94,68 +94,68 @@ void CreateResources() {
         30, 31, 32, 33, 34, 35,  // +Z
     };
     vertexBuffer = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::VERTEX, sizeof(float) * 4, sizeof(cubeVertices),
+        {GraphicsAPIBase::BufferCreateInfo::Type::VERTEX, sizeof(float) * 4, sizeof(cubeVertices),
          &cubeVertices});
 
     indexBuffer = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::INDEX, sizeof(uint32_t), sizeof(cubeIndices),
+        {GraphicsAPIBase::BufferCreateInfo::Type::INDEX, sizeof(uint32_t), sizeof(cubeIndices),
          &cubeIndices});
 
     uniformBuffer_Frag = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::UNIFORM, 0, sizeof(colors), colors});
+        {GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM, 0, sizeof(colors), colors});
     graphicsAPI->SetBufferData(uniformBuffer_Frag, 0, sizeof(colors), (void *)colors);
 
     uniformBuffer_Vert = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::UNIFORM, 0, sizeof(CameraConstants), &cameraConstants});
+        {GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM, 0, sizeof(CameraConstants), &cameraConstants});
 
     if (apiType == OPENGL_ES) {
         std::string vertexSource = ReadTextFile("VertexShader_GLES.glsl");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::string fragmentSource = ReadTextFile("PixelShader_GLES.glsl");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
     if (apiType == OPENGL) {
         std::string vertexSource = ReadTextFile("VertexShader.glsl");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::string fragmentSource = ReadTextFile("PixelShader.glsl");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
     if (apiType == VULKAN) {
         std::vector<char> vertexSource = ReadBinaryFile("VertexShader.spv");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::vector<char> fragmentSource = ReadBinaryFile("PixelShader.spv");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
     if (apiType == D3D11) {
         std::vector<char> vertexSource = ReadBinaryFile("VertexShader_5_0.cso");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::vector<char> fragmentSource = ReadBinaryFile("PixelShader_5_0.cso");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
     if (apiType == D3D12) {
         std::vector<char> vertexSource = ReadBinaryFile("VertexShader_5_1.cso");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::vector<char> fragmentSource = ReadBinaryFile("PixelShader_5_1.cso");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
 
-    GraphicsAPI::PipelineCreateInfo pipelineCI;
+    GraphicsAPIBase::PipelineCreateInfo pipelineCI;
     pipelineCI.shaders = {vertexShader, fragmentShader};
-    pipelineCI.vertexInputState.attributes = {{0, 0, GraphicsAPI::VertexType::VEC4, 0, "TEXCOORD"}};
+    pipelineCI.vertexInputState.attributes = {{0, 0, GraphicsAPIBase::VertexType::VEC4, 0, "TEXCOORD"}};
     pipelineCI.vertexInputState.bindings = {{0, 0, 4 * sizeof(float)}};
-    pipelineCI.inputAssemblyState = {GraphicsAPI::PrimitiveTopology::TRIANGLE_LIST, false};
-    pipelineCI.rasterisationState = {false, false, GraphicsAPI::PolygonMode::FILL, GraphicsAPI::CullMode::BACK, GraphicsAPI::FrontFace::COUNTER_CLOCKWISE, false, 0.0f, 0.0f, 0.0f, 1.0f};
+    pipelineCI.inputAssemblyState = {GraphicsAPIBase::PrimitiveTopology::TRIANGLE_LIST, false};
+    pipelineCI.rasterisationState = {false, false, GraphicsAPIBase::PolygonMode::FILL, GraphicsAPIBase::CullMode::BACK, GraphicsAPIBase::FrontFace::COUNTER_CLOCKWISE, false, 0.0f, 0.0f, 0.0f, 1.0f};
     pipelineCI.multisampleState = {1, false, 1.0f, 0xFFFFFFFF, false, false};
-    pipelineCI.depthStencilState = {false, false, GraphicsAPI::CompareOp::GREATER, false, false, {}, {}, 0.0f, 1.0f};
-    pipelineCI.colorBlendState = {false, GraphicsAPI::LogicOp::NO_OP, {{true, GraphicsAPI::BlendFactor::SRC_ALPHA, GraphicsAPI::BlendFactor::ONE_MINUS_SRC_ALPHA, GraphicsAPI::BlendOp::ADD, GraphicsAPI::BlendFactor::ONE, GraphicsAPI::BlendFactor::ZERO, GraphicsAPI::BlendOp::ADD, (GraphicsAPI::ColorComponentBit)15}}, {0.0f, 0.0f, 0.0f, 0.0f}};
+    pipelineCI.depthStencilState = {false, false, GraphicsAPIBase::CompareOp::GREATER, false, false, {}, {}, 0.0f, 1.0f};
+    pipelineCI.colorBlendState = {false, GraphicsAPIBase::LogicOp::NO_OP, {{true, GraphicsAPIBase::BlendFactor::SRC_ALPHA, GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_ALPHA, GraphicsAPIBase::BlendOp::ADD, GraphicsAPIBase::BlendFactor::ONE, GraphicsAPIBase::BlendFactor::ZERO, GraphicsAPIBase::BlendOp::ADD, (GraphicsAPIBase::ColorComponentBit)15}}, {0.0f, 0.0f, 0.0f, 0.0f}};
     pipelineCI.colorFormats = {swapchainFormat};
     pipelineCI.depthFormat = graphicsAPI->GetDepthFormat();
-    pipelineCI.layout = {{1, nullptr, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX, false}, {0, nullptr, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::FRAGMENT, false}};
+    pipelineCI.layout = {{1, nullptr, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX, false}, {0, nullptr, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::FRAGMENT, false}};
     pipeline = graphicsAPI->CreatePipeline(pipelineCI);
 }
 
@@ -177,8 +177,8 @@ void RenderCuboid(XrPosef pose, XrVector3f scale) {
     graphicsAPI->SetPipeline(pipeline);
 
     graphicsAPI->SetBufferData(uniformBuffer_Vert, 0, sizeof(CameraConstants), &cameraConstants);
-    graphicsAPI->SetDescriptor({1, uniformBuffer_Vert, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX, false});
-    graphicsAPI->SetDescriptor({0, uniformBuffer_Frag, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::FRAGMENT, false});
+    graphicsAPI->SetDescriptor({1, uniformBuffer_Vert, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX, false});
+    graphicsAPI->SetDescriptor({0, uniformBuffer_Frag, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::FRAGMENT, false});
     graphicsAPI->UpdateDescriptors();
 
     graphicsAPI->SetVertexBuffers(&vertexBuffer, 1);
@@ -262,12 +262,12 @@ int main() {
     for (uint32_t i = 0; i < swapchainCount; i++) {
         swapchainImages[i] = graphicsAPI->GetDesktopSwapchainImage(swapchain, i);
 
-        GraphicsAPI::ImageViewCreateInfo imageViewCI;
+        GraphicsAPIBase::ImageViewCreateInfo imageViewCI;
         imageViewCI.image = swapchainImages[i];
-        imageViewCI.type = GraphicsAPI::ImageViewCreateInfo::Type::RTV;
-        imageViewCI.view = GraphicsAPI::ImageViewCreateInfo::View::TYPE_2D;
+        imageViewCI.type = GraphicsAPIBase::ImageViewCreateInfo::Type::RTV;
+        imageViewCI.view = GraphicsAPIBase::ImageViewCreateInfo::View::TYPE_2D;
         imageViewCI.format = swapchainFormat;
-        imageViewCI.aspect = GraphicsAPI::ImageViewCreateInfo::Aspect::COLOR_BIT;
+        imageViewCI.aspect = GraphicsAPIBase::ImageViewCreateInfo::Aspect::COLOR_BIT;
         imageViewCI.baseMipLevel = 0;
         imageViewCI.levelCount = 1;
         imageViewCI.baseArrayLayer = 0;
@@ -275,7 +275,7 @@ int main() {
         swapchainImageViews[i] = graphicsAPI->CreateImageView(imageViewCI);
     }
 
-    GraphicsAPI::ImageCreateInfo depthImageCI;
+    GraphicsAPIBase::ImageCreateInfo depthImageCI;
     depthImageCI.dimension = 2;
     depthImageCI.width = width;
     depthImageCI.height = height;
@@ -290,12 +290,12 @@ int main() {
     depthImageCI.sampled = false;
     void *depthImage = graphicsAPI->CreateImage(depthImageCI);
 
-    GraphicsAPI::ImageViewCreateInfo imageViewCI;
+    GraphicsAPIBase::ImageViewCreateInfo imageViewCI;
     imageViewCI.image = depthImage;
-    imageViewCI.type = GraphicsAPI::ImageViewCreateInfo::Type::DSV;
-    imageViewCI.view = GraphicsAPI::ImageViewCreateInfo::View::TYPE_2D;
+    imageViewCI.type = GraphicsAPIBase::ImageViewCreateInfo::Type::DSV;
+    imageViewCI.view = GraphicsAPIBase::ImageViewCreateInfo::View::TYPE_2D;
     imageViewCI.format = graphicsAPI->GetDepthFormat();
-    imageViewCI.aspect = GraphicsAPI::ImageViewCreateInfo::Aspect::DEPTH_BIT;
+    imageViewCI.aspect = GraphicsAPIBase::ImageViewCreateInfo::Aspect::DEPTH_BIT;
     imageViewCI.baseMipLevel = 0;
     imageViewCI.levelCount = 1;
     imageViewCI.baseArrayLayer = 0;
@@ -350,62 +350,62 @@ int main() {
     };
 
     void *vertexBuffer = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::VERTEX, sizeof(float) * 4, sizeof(cubeVertices),
+        {GraphicsAPIBase::BufferCreateInfo::Type::VERTEX, sizeof(float) * 4, sizeof(cubeVertices),
          &cubeVertices});
 
     void *indexBuffer = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::INDEX, sizeof(uint32_t), sizeof(cubeIndices),
+        {GraphicsAPIBase::BufferCreateInfo::Type::INDEX, sizeof(uint32_t), sizeof(cubeIndices),
          &cubeIndices});
 
     void *uniformBuffer_Frag = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::UNIFORM, 0, sizeof(colors), colors});
+        {GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM, 0, sizeof(colors), colors});
 
     void *uniformBuffer_Vert = graphicsAPI->CreateBuffer(
-        {GraphicsAPI::BufferCreateInfo::Type::UNIFORM, 0, sizeof(CameraConstants), &cameraConstants});
+        {GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM, 0, sizeof(CameraConstants), &cameraConstants});
 
     void *vertexShader = nullptr;
     void *fragmentShader = nullptr;
     if (apiType == OPENGL) {
         std::string vertexSource = ReadTextFile("VertexShader.glsl");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::string fragmentSource = ReadTextFile("PixelShader.glsl");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
     if (apiType == VULKAN) {
         std::vector<char> vertexSource = ReadBinaryFile("VertexShader.spv");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::vector<char> fragmentSource = ReadBinaryFile("PixelShader.spv");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
     if (apiType == D3D11) {
         std::vector<char> vertexSource = ReadBinaryFile("VertexShader_5_0.cso");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::vector<char> fragmentSource = ReadBinaryFile("PixelShader_5_0.cso");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
     if (apiType == D3D12) {
         std::vector<char> vertexSource = ReadBinaryFile("VertexShader_5_1.cso");
-        vertexShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+        vertexShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
         std::vector<char> fragmentSource = ReadBinaryFile("PixelShader_5_1.cso");
-        fragmentShader = graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+        fragmentShader = graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
     }
 
-    GraphicsAPI::PipelineCreateInfo pipelineCI;
+    GraphicsAPIBase::PipelineCreateInfo pipelineCI;
     pipelineCI.shaders = {vertexShader, fragmentShader};
-    pipelineCI.vertexInputState.attributes = {{0, 0, GraphicsAPI::VertexType::VEC4, 0, "TEXCOORD"}};
+    pipelineCI.vertexInputState.attributes = {{0, 0, GraphicsAPIBase::VertexType::VEC4, 0, "TEXCOORD"}};
     pipelineCI.vertexInputState.bindings = {{0, 0, 4 * sizeof(float)}};
-    pipelineCI.inputAssemblyState = {GraphicsAPI::PrimitiveTopology::TRIANGLE_LIST, false};
-    pipelineCI.rasterisationState = {false, false, GraphicsAPI::PolygonMode::FILL, GraphicsAPI::CullMode::BACK, GraphicsAPI::FrontFace::COUNTER_CLOCKWISE, false, 0.0f, 0.0f, 0.0f, 1.0f};
+    pipelineCI.inputAssemblyState = {GraphicsAPIBase::PrimitiveTopology::TRIANGLE_LIST, false};
+    pipelineCI.rasterisationState = {false, false, GraphicsAPIBase::PolygonMode::FILL, GraphicsAPIBase::CullMode::BACK, GraphicsAPIBase::FrontFace::COUNTER_CLOCKWISE, false, 0.0f, 0.0f, 0.0f, 1.0f};
     pipelineCI.multisampleState = {1, false, 1.0f, 0xFFFFFFFF, false, false};
-    pipelineCI.depthStencilState = {true, true, GraphicsAPI::CompareOp::LESS_OR_EQUAL, false, false, {}, {}, 0.0f, 1.0f};
-    pipelineCI.colorBlendState = {false, GraphicsAPI::LogicOp::NO_OP, {{true, GraphicsAPI::BlendFactor::SRC_ALPHA, GraphicsAPI::BlendFactor::ONE_MINUS_SRC_ALPHA, GraphicsAPI::BlendOp::ADD, GraphicsAPI::BlendFactor::ONE, GraphicsAPI::BlendFactor::ZERO, GraphicsAPI::BlendOp::ADD, (GraphicsAPI::ColorComponentBit)15}}, {0.0f, 0.0f, 0.0f, 0.0f}};
+    pipelineCI.depthStencilState = {true, true, GraphicsAPIBase::CompareOp::LESS_OR_EQUAL, false, false, {}, {}, 0.0f, 1.0f};
+    pipelineCI.colorBlendState = {false, GraphicsAPIBase::LogicOp::NO_OP, {{true, GraphicsAPIBase::BlendFactor::SRC_ALPHA, GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_ALPHA, GraphicsAPIBase::BlendOp::ADD, GraphicsAPIBase::BlendFactor::ONE, GraphicsAPIBase::BlendFactor::ZERO, GraphicsAPIBase::BlendOp::ADD, (GraphicsAPIBase::ColorComponentBit)15}}, {0.0f, 0.0f, 0.0f, 0.0f}};
     pipelineCI.colorFormats = {swapchainFormat};
     pipelineCI.depthFormat = graphicsAPI->GetDepthFormat();
-    pipelineCI.layout = {{1, nullptr, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX, false}, {0, nullptr, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::FRAGMENT, false}};
+    pipelineCI.layout = {{1, nullptr, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX, false}, {0, nullptr, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::FRAGMENT, false}};
     void *pipeline = graphicsAPI->CreatePipeline(pipelineCI);
 
     // Main Render Loop
@@ -421,8 +421,8 @@ int main() {
         graphicsAPI->ClearDepth(depthImageView, 1.0f);
 
         graphicsAPI->SetRenderAttachments(&swapchainImageViews[imageIndex], 1, depthImageView, width, height, pipeline);
-        GraphicsAPI::Viewport viewport = {0.0f, 0.0f, (float)width, (float)height, 0.0f, 1.0f};
-        GraphicsAPI::Rect2D scissor = {{(int32_t)0, (int32_t)0}, {width, height}};
+        GraphicsAPIBase::Viewport viewport = {0.0f, 0.0f, (float)width, (float)height, 0.0f, 1.0f};
+        GraphicsAPIBase::Rect2D scissor = {{(int32_t)0, (int32_t)0}, {width, height}};
         graphicsAPI->SetViewports(&viewport, 1);
         graphicsAPI->SetScissors(&scissor, 1);
 
@@ -451,9 +451,9 @@ int main() {
         graphicsAPI->SetPipeline(pipeline);
 
         graphicsAPI->SetBufferData(uniformBuffer_Vert, 0, sizeof(CameraConstants), &cameraConstants);
-        graphicsAPI->SetDescriptor({1, uniformBuffer_Vert, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX, false});
+        graphicsAPI->SetDescriptor({1, uniformBuffer_Vert, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX, false});
         graphicsAPI->SetBufferData(uniformBuffer_Frag, 0, sizeof(colors), (void *)colors);
-        graphicsAPI->SetDescriptor({0, uniformBuffer_Frag, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::FRAGMENT, false});
+        graphicsAPI->SetDescriptor({0, uniformBuffer_Frag, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::FRAGMENT, false});
         graphicsAPI->UpdateDescriptors();
 
         graphicsAPI->SetVertexBuffers(&vertexBuffer, 1);

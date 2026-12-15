@@ -125,7 +125,7 @@ bool CheckGraphicsAPI_TypeIsValidForPlatform(GraphicsAPI_Type type);
 
 const char* GetGraphicsAPIInstanceExtensionString(GraphicsAPI_Type type);
 
-class GraphicsAPI {
+class GraphicsAPIBase {
 public:
 // Pipeline Helpers
 #pragma region Pipeline Helpers
@@ -473,7 +473,7 @@ public:
     };
 
 public:
-    virtual ~GraphicsAPI() = default;
+    virtual ~GraphicsAPIBase() = default;
 
     int64_t SelectColorSwapchainFormat(const std::vector<int64_t>& formats);
     int64_t SelectDepthSwapchainFormat(const std::vector<int64_t>& formats);

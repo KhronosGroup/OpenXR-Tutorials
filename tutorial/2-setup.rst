@@ -251,7 +251,7 @@ You can now run the application to check that you have a valid :openxr_ref:`XrIn
 
 The next major component of OpenXR that needs to be created is an :openxr_ref:`XrSession`. An :openxr_ref:`XrSession` encapsulates the state of the application from the perspective of OpenXR. When an :openxr_ref:`XrSession` is created, it starts in the :openxr_ref:`XrSessionState` ``XR_SESSION_STATE_IDLE``. It is up to the runtime to provide any updates to the :openxr_ref:`XrSessionState` and for the application to query them and react to them. We will explore this in :ref:`Chapter 2.3<2.3 Polling the Event Loop>`.
 
-For now, we are just going to create an :openxr_ref:`XrSession`. At this point, you'll need to select which Graphics API you wish to use. Only one Graphics API can be used with an :openxr_ref:`XrSession`. This tutorial demonstrates how to use D3D11, D3D12, OpenGL, OpenGL ES and Vulkan in conjunction with OpenXR to render graphics to the provided views. Ultimately, you will most likely be bringing your own rendering solution to this tutorial, therefore the code examples provided for the Graphics APIs are `placeholders` for your own code base; demonstrating in this sub-chapter what objects are needed from your Graphics API to create an :openxr_ref:`XrSession`. At compile time the Graphics API is selected and the macro XR_TUTORIAL_GRAPHICS_API is set accordingly. At runtime, in CheckGraphicsAPI_TypeIsValidForPlatform, we double check that the Graphics API is supported in the current platform. This tutorial uses polymorphic classes; ``GraphicsAPI_...`` derives from the base ``GraphicsAPI`` class. We construct an appropriate derived class through the use of ``std::unique_ptr<>``.
+For now, we are just going to create an :openxr_ref:`XrSession`. At this point, you'll need to select which Graphics API you wish to use. Only one Graphics API can be used with an :openxr_ref:`XrSession`. This tutorial demonstrates how to use D3D11, D3D12, OpenGL, OpenGL ES and Vulkan in conjunction with OpenXR to render graphics to the provided views. Ultimately, you will most likely be bringing your own rendering solution to this tutorial, therefore the code examples provided for the Graphics APIs are `placeholders` for your own code base; demonstrating in this sub-chapter what objects are needed from your Graphics API to create an :openxr_ref:`XrSession`. At compile time the Graphics API is selected and the macro XR_TUTORIAL_GRAPHICS_API is set accordingly. At runtime, in CheckGraphicsAPI_TypeIsValidForPlatform, we double check that the Graphics API is supported in the current platform. This tutorial uses polymorphic classes; ``GraphicsAPI_...`` derives from the base ``GraphicsAPIBase`` class. We construct an appropriate derived class through the use of ``std::unique_ptr<>``.
 
 
 Update the constructor of the ``OpenXRTutorial`` class, the ``OpenXRTutorial::Run()`` method, and add the definitions of the new methods and data members to their separate private sections. All the new code is highlighted below.
@@ -334,7 +334,7 @@ Update the constructor of the ``OpenXRTutorial`` class, the ``OpenXRTutorial::Ru
 		XrSystemProperties m_systemProperties = {XR_TYPE_SYSTEM_PROPERTIES};
 
 		GraphicsAPI_Type m_apiType = UNKNOWN;
-		std::unique_ptr<GraphicsAPI> m_graphicsAPI = nullptr;
+		std::unique_ptr<GraphicsAPIBase> m_graphicsAPI = nullptr;
 
 		XrSession m_session = XR_NULL_HANDLE;
 
@@ -411,7 +411,7 @@ For the ``DestroySession()`` method, add the following code:
 
 Above is the code for creating and destroying an :openxr_ref:`XrSession`. :openxr_ref:`xrDestroySession` will destroy the :openxr_ref:`XrSession` when we are finished and shutting down the application. :openxr_ref:`xrCreateSession` takes the :openxr_ref:`XrInstance`, :openxr_ref:`XrSessionCreateInfo` and a :openxr_ref:`XrSession` return. If the function call is successful, :openxr_ref:`xrCreateSession` will return ``XR_SUCCESS`` and ``m_session`` will be non-null.
 
-In the :openxr_ref:`XrSessionCreateInfo` structure we specify the system id we got from :openxr_ref:`xrGetSystem`, we do not set any flags (``createFlags``), and we define which Graphics API we wish to use. The Graphics API is defined via the :openxr_ref:`XrSessionCreateInfo` ``::next`` void pointer. Following the Vulkan style of extensibility, structures for creating objects can be extended to enable extra functionality. In our case, the extension is required and thus :openxr_ref:`XrSessionCreateInfo` ``::next`` can not be a nullptr. That pointer must point to 'exactly one graphics API binding structure (a structure whose name begins with "XrGraphicsBinding")' (`XrSessionCreateInfo(3) Manual Page <https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrSessionCreateInfo.html>`_). We get a pointer to the correct *Graphics Binding* structure by calling ``GraphicsAPI::GetGraphicsBinding();``.
+In the :openxr_ref:`XrSessionCreateInfo` structure we specify the system id we got from :openxr_ref:`xrGetSystem`, we do not set any flags (``createFlags``), and we define which Graphics API we wish to use. The Graphics API is defined via the :openxr_ref:`XrSessionCreateInfo` ``::next`` void pointer. Following the Vulkan style of extensibility, structures for creating objects can be extended to enable extra functionality. In our case, the extension is required and thus :openxr_ref:`XrSessionCreateInfo` ``::next`` can not be a nullptr. That pointer must point to 'exactly one graphics API binding structure (a structure whose name begins with "XrGraphicsBinding")' (`XrSessionCreateInfo(3) Manual Page <https://registry.khronos.org/OpenXR/specs/1.1/man/html/XrSessionCreateInfo.html>`_). We get a pointer to the correct *Graphics Binding* structure by calling ``GraphicsAPIBase::GetGraphicsBinding();``.
 
 
 **************************
@@ -513,7 +513,7 @@ Firstly, we will update the class. In the ``OpenXRTutorial::Run()`` method add t
 		XrSystemProperties m_systemProperties = {XR_TYPE_SYSTEM_PROPERTIES};
 
 		GraphicsAPI_Type m_apiType = UNKNOWN;
-		std::unique_ptr<GraphicsAPI> m_graphicsAPI = nullptr;
+		std::unique_ptr<GraphicsAPIBase> m_graphicsAPI = nullptr;
 
 		XrSession m_session = XR_NULL_HANDLE;
 		XrSessionState m_sessionState = XR_SESSION_STATE_UNKNOWN;

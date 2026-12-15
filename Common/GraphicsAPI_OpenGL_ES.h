@@ -8,7 +8,7 @@
 #include <GraphicsAPI.h>
 
 #if defined(XR_USE_GRAPHICS_API_OPENGL_ES)
-class GraphicsAPI_OpenGL_ES : public GraphicsAPI {
+class GraphicsAPI_OpenGL_ES : public GraphicsAPIBase {
 public:
     GraphicsAPI_OpenGL_ES();
     GraphicsAPI_OpenGL_ES(XrInstance m_xrInstance, XrSystemId systemId);
