@@ -50,11 +50,13 @@ We saw in :ref:`Chapter 2 <instanceextensions>` how to create a list of instance
 	:end-before: XR_DOCS_TAG_END_handTrackingExtensions
 	:dedent: 12
 
-XR_EXT_hand_tracking and XR_EXT_hand_interaction are official multivendor extensions. Being multivendor extensions means that they are likely well supported across vendors, but they are not currently Khronos-approved extensions. All functions, types and constants in this extension will have the 'EXT' label somewhere in their name.
+XR_EXT_hand_tracking, XR_EXT_hand_joints_motion_range and XR_EXT_hand_interaction are official multivendor extensions. Being multivendor extensions means that they are likely well supported across vendors, but they are not currently Khronos-approved extensions. All functions, types and constants in this extension will have the 'EXT' label somewhere in their name.
 
 `OpenXR Specification 12.31. XR_EXT_hand_tracking <https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_hand_tracking>`_.
 
 `OpenXR Specification 12.29. XR_EXT_hand_interaction <https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_hand_interaction>`_.
+
+`OpenXR Specification XR_EXT_hand_joints_motion_range <https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_hand_joints_motion_range>`_.
 
 At the start of your ``main.cpp`` file, underneath where you included ``"OpenXRDebugUtils.h"``, add these declarations:
 
@@ -117,7 +119,7 @@ The :openxr_ref:`XrHandTrackerEXT` object is a session-lifetime object, so in ``
 	:end-before: XR_DOCS_TAG_END_DestroyHandTracker
 	:dedent: 8
 
-Hands should be polled once per frame. At the end of ``PollActions()``, we'll poll each hand. We'll assume to begin with that the user isn't holding the controller, so we'll use the motion range ``XR_HAND_JOINTS_MOTION_RANGE_UNOBSTRUCTED_EXT``.
+Hands should be polled once per frame. At the end of ``PollActions()``, we'll poll each hand. We'll assume to begin with that the user isn't holding the controller, so we'll use the motion range ``XR_HAND_JOINTS_MOTION_RANGE_UNOBSTRUCTED_EXT``. The motion range comes from XR_EXT_hand_joints_motion_range, which not every runtime supports, so we chain the ``XrHandJointsMotionRangeInfoEXT`` structure only when that extension is enabled.
 
 .. literalinclude:: ../Chapter5/main.cpp
 	:language: cpp
