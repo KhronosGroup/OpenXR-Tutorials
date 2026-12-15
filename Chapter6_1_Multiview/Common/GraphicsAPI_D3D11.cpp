@@ -8,14 +8,14 @@
 
 #if defined(XR_USE_GRAPHICS_API_D3D11)
 
-#define D3D11_CHECK(x, y)                                                                         \
-    {                                                                                             \
-        HRESULT result = (x);                                                                     \
-        if (FAILED(result)) {                                                                     \
-            std::cout << "ERROR: D3D11: " << std::hex << "0x" << result << std::dec << std::endl; \
-            std::cout << "ERROR: D3D11: " << (y) << std::endl;                                    \
-        }                                                                                         \
-    }
+#define D3D11_CHECK(x, y)                                                                              \
+    do {                                                                                               \
+        HRESULT checkResult = (x);                                                                     \
+        if (FAILED(checkResult)) {                                                                     \
+            std::cout << "ERROR: D3D11: " << std::hex << "0x" << checkResult << std::dec << std::endl; \
+            std::cout << "ERROR: D3D11: " << (y) << std::endl;                                         \
+        }                                                                                              \
+    } while (0)
 
 #define D3D11_SAFE_RELEASE(p) \
     {                         \
@@ -399,7 +399,7 @@ void *GraphicsAPI_D3D11::CreateImageView(const ImageViewCreateInfo &imageViewCI)
             return nullptr;
         }
         ID3D11RenderTargetView *rtv = nullptr;
-        D3D11_CHECK(device->CreateRenderTargetView((ID3D11Resource *)imageViewCI.image, &rtvDesc, &rtv), "Failed to create ImageView.")
+        D3D11_CHECK(device->CreateRenderTargetView((ID3D11Resource *)imageViewCI.image, &rtvDesc, &rtv), "Failed to create ImageView.");
         return rtv;
     } else if (imageViewCI.type == ImageViewCreateInfo::Type::DSV) {
         D3D11_DEPTH_STENCIL_VIEW_DESC dsvDesc{};
@@ -436,7 +436,7 @@ void *GraphicsAPI_D3D11::CreateImageView(const ImageViewCreateInfo &imageViewCI)
             return nullptr;
         }
         ID3D11DepthStencilView *dsv = nullptr;
-        D3D11_CHECK(device->CreateDepthStencilView((ID3D11Resource *)imageViewCI.image, &dsvDesc, &dsv), "Failed to create ImageView.")
+        D3D11_CHECK(device->CreateDepthStencilView((ID3D11Resource *)imageViewCI.image, &dsvDesc, &dsv), "Failed to create ImageView.");
         return dsv;
     } else if (imageViewCI.type == ImageViewCreateInfo::Type::SRV) {
         D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
@@ -483,7 +483,7 @@ void *GraphicsAPI_D3D11::CreateImageView(const ImageViewCreateInfo &imageViewCI)
             return nullptr;
         }
         ID3D11ShaderResourceView *srv = nullptr;
-        D3D11_CHECK(device->CreateShaderResourceView((ID3D11Resource *)imageViewCI.image, &srvDesc, &srv), "Failed to create ImageView.")
+        D3D11_CHECK(device->CreateShaderResourceView((ID3D11Resource *)imageViewCI.image, &srvDesc, &srv), "Failed to create ImageView.");
         return srv;
     } else if (imageViewCI.type == ImageViewCreateInfo::Type::UAV) {
         D3D11_UNORDERED_ACCESS_VIEW_DESC uavDesc{};
@@ -527,7 +527,7 @@ void *GraphicsAPI_D3D11::CreateImageView(const ImageViewCreateInfo &imageViewCI)
             return nullptr;
         }
         ID3D11UnorderedAccessView *uav = nullptr;
-        D3D11_CHECK(device->CreateUnorderedAccessView((ID3D11Resource *)imageViewCI.image, &uavDesc, &uav), "Failed to create ImageView.")
+        D3D11_CHECK(device->CreateUnorderedAccessView((ID3D11Resource *)imageViewCI.image, &uavDesc, &uav), "Failed to create ImageView.");
         return uav;
     } else {
         DEBUG_BREAK;

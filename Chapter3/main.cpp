@@ -606,7 +606,7 @@ private:
     void DestroyReferenceSpace() {
         // XR_DOCS_TAG_BEGIN_DestroyReferenceSpace
         // Destroy the reference XrSpace.
-        OPENXR_CHECK(xrDestroySpace(m_localSpace), "Failed to destroy Space.")
+        OPENXR_CHECK(xrDestroySpace(m_localSpace), "Failed to destroy Space.");
         // XR_DOCS_TAG_END_DestroyReferenceSpace
     }
 

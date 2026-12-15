@@ -8,14 +8,14 @@
 
 #if defined(XR_USE_GRAPHICS_API_D3D12)
 
-#define D3D12_CHECK(x, y)                                                                         \
-    {                                                                                             \
-        HRESULT result = (x);                                                                     \
-        if (FAILED(result)) {                                                                     \
-            std::cout << "ERROR: D3D12: " << std::hex << "0x" << result << std::dec << std::endl; \
-            std::cout << "ERROR: D3D12: " << (y) << std::endl;                                    \
-        }                                                                                         \
-    }
+#define D3D12_CHECK(x, y)                                                                              \
+    do {                                                                                               \
+        HRESULT checkResult = (x);                                                                     \
+        if (FAILED(checkResult)) {                                                                     \
+            std::cout << "ERROR: D3D12: " << std::hex << "0x" << checkResult << std::dec << std::endl; \
+            std::cout << "ERROR: D3D12: " << (y) << std::endl;                                         \
+        }                                                                                              \
+    } while (0)
 
 #define D3D12_SAFE_RELEASE(p) \
     {                         \
@@ -413,7 +413,7 @@ void *GraphicsAPI_D3D12::CreateImage(const ImageCreateInfo &imageCI) {
     heapDesc.Properties = {D3D12_HEAP_TYPE_DEFAULT, D3D12_CPU_PAGE_PROPERTY_UNKNOWN, D3D12_MEMORY_POOL_UNKNOWN, 0, 0};
     heapDesc.Alignment = allocInfo.Alignment;
     heapDesc.Flags = D3D12_HEAP_FLAG_NONE;
-    D3D12_CHECK(device->CreateHeap(&heapDesc, IID_PPV_ARGS(&heap)), "Failed to create Heap.")
+    D3D12_CHECK(device->CreateHeap(&heapDesc, IID_PPV_ARGS(&heap)), "Failed to create Heap.");
 
     D3D12_CHECK(device->CreatePlacedResource(heap, 0, &desc, D3D12_RESOURCE_STATE_COMMON, useClear ? &clear : nullptr, IID_PPV_ARGS(&texture)), "Failed to create Texture.");
     imageResources[texture] = heap;
@@ -735,7 +735,7 @@ void *GraphicsAPI_D3D12::CreateBuffer(const BufferCreateInfo &bufferCI) {
     heapDesc.Properties = {D3D12_HEAP_TYPE_UPLOAD, D3D12_CPU_PAGE_PROPERTY_UNKNOWN, D3D12_MEMORY_POOL_UNKNOWN, 0, 0};
     heapDesc.Alignment = allocInfo.Alignment;
     heapDesc.Flags = D3D12_HEAP_FLAG_NONE;
-    D3D12_CHECK(device->CreateHeap(&heapDesc, IID_PPV_ARGS(&heap)), "Failed to create Heap.")
+    D3D12_CHECK(device->CreateHeap(&heapDesc, IID_PPV_ARGS(&heap)), "Failed to create Heap.");
 
     D3D12_RESOURCE_STATES initState = D3D12_RESOURCE_STATE_GENERIC_READ;
     if (heapDesc.Properties.Type == D3D12_HEAP_TYPE_DEFAULT) {
