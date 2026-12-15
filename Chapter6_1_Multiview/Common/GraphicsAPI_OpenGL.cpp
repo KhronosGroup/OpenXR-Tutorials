@@ -8,16 +8,6 @@
 
 #if defined(XR_USE_GRAPHICS_API_OPENGL)
 
-#if defined(OS_WINDOWS)
-PROC GetExtension(const char *functionName) { return wglGetProcAddress(functionName); }
-#elif defined(OS_APPLE)
-void (*GetExtension(const char *functionName))() { return NULL; }
-#elif defined(OS_LINUX_XCB) || defined(OS_LINUX_XLIB) || defined(OS_LINUX_XCB_GLX)
-void (*GetExtension(const char *functionName))() { return glXGetProcAddress((const GLubyte *)functionName); }
-#elif defined(OS_ANDROID) || defined(OS_LINUX_WAYLAND)
-void (*GetExtension(const char *functionName))() { return eglGetProcAddress(functionName); }
-#endif
-
 #pragma region PiplineHelpers
 
 GLenum GetGLTextureTarget(const GraphicsAPIBase::ImageCreateInfo &imageCI) {
@@ -427,8 +417,6 @@ GraphicsAPI_OpenGL::GraphicsAPI_OpenGL(XrInstance m_xrInstance, XrSystemId syste
     GLint n = 0;
     glGetIntegerv(GL_NUM_EXTENSIONS, &n);
 
-    PFNGLGETSTRINGIPROC glGetStringi = (PFNGLGETSTRINGIPROC)GetExtension("glGetStringi");
-
     const char *foundExtension = nullptr;
     for (GLint i = 0; i < n; i++) {
         const char *extension = (const char *)glGetStringi(GL_EXTENSIONS, i);
@@ -589,12 +577,7 @@ void GraphicsAPI_OpenGL::DestroyImageView(void *&imageView) {
 
 void *GraphicsAPI_OpenGL::CreateSampler(const SamplerCreateInfo &samplerCI) {
     GLuint sampler = 0;
-    PFNGLGENSAMPLERSPROC glGenSamplers = (PFNGLGENSAMPLERSPROC)GetExtension("glGenSamplers");  // 3.2+
     glGenSamplers(1, &sampler);
-
-    PFNGLSAMPLERPARAMETERIPROC glSamplerParameteri = (PFNGLSAMPLERPARAMETERIPROC)GetExtension("glSamplerParameteri");      // 3.2+
-    PFNGLSAMPLERPARAMETERFPROC glSamplerParameterf = (PFNGLSAMPLERPARAMETERFPROC)GetExtension("glSamplerParameterf");      // 3.2+
-    PFNGLSAMPLERPARAMETERFVPROC glSamplerParameterfv = (PFNGLSAMPLERPARAMETERFVPROC)GetExtension("glSamplerParameterfv");  // 3.2+
 
     // Filter
     glSamplerParameteri(sampler, GL_TEXTURE_MAG_FILTER, ToGLFilter(samplerCI.magFilter));
@@ -625,7 +608,6 @@ void *GraphicsAPI_OpenGL::CreateSampler(const SamplerCreateInfo &samplerCI) {
 
 void GraphicsAPI_OpenGL::DestroySampler(void *&sampler) {
     GLuint glsampler = (GLuint)(uint64_t)sampler;
-    PFNGLDELETESAMPLERSPROC glDeleteSamplers = (PFNGLDELETESAMPLERSPROC)GetExtension("glDeleteSamplers");  // 3.2+
     glDeleteSamplers(1, &glsampler);
     sampler = nullptr;
 }
@@ -733,7 +715,6 @@ void *GraphicsAPI_OpenGL::CreatePipeline(const PipelineCreateInfo &pipelineCI) {
 
     glLinkProgram(program);
 
-    PFNGLVALIDATEPROGRAMPROC glValidateProgram = (PFNGLVALIDATEPROGRAMPROC)GetExtension("glValidateProgram");  // 2.0+
     glValidateProgram(program);
 
     GLint isLinked = 0;
@@ -748,7 +729,6 @@ void *GraphicsAPI_OpenGL::CreatePipeline(const PipelineCreateInfo &pipelineCI) {
         glDeleteProgram(program);
     }
 
-    PFNGLDETACHSHADERPROC glDetachShader = (PFNGLDETACHSHADERPROC)GetExtension("glDetachShader");  // 2.0+
     for (const void *const &shader : pipelineCI.shaders)
         glDetachShader(program, (GLuint)(uint64_t)shader);
 
@@ -867,9 +847,6 @@ void GraphicsAPI_OpenGL::SetRenderAttachments(void **colorViews, size_t colorVie
 }
 
 void GraphicsAPI_OpenGL::SetViewports(Viewport *viewports, size_t count) {
-    PFNGLVIEWPORTINDEXEDFPROC glViewportIndexedf = (PFNGLVIEWPORTINDEXEDFPROC)GetExtension("glViewportIndexedf");      // 4.1+
-    PFNGLDEPTHRANGEINDEXEDPROC glDepthRangeIndexed = (PFNGLDEPTHRANGEINDEXEDPROC)GetExtension("glDepthRangeIndexed");  // 4.1+
-
     for (size_t i = 0; i < count; i++) {
         Viewport viewport = viewports[i];
         glViewportIndexedf((GLuint)i, viewport.x, viewport.y, viewport.width, viewport.height);
@@ -878,8 +855,6 @@ void GraphicsAPI_OpenGL::SetViewports(Viewport *viewports, size_t count) {
 }
 
 void GraphicsAPI_OpenGL::SetScissors(Rect2D *scissors, size_t count) {
-    PFNGLSCISSORINDEXEDPROC glScissorIndexed = (PFNGLSCISSORINDEXEDPROC)GetExtension("glScissorIndexed");  // 4.1+
-
     for (size_t i = 0; i < count; i++) {
         Rect2D scissor = scissors[i];
         glScissorIndexed((GLuint)i, (GLint)scissor.offset.x, (GLint)scissor.offset.y, (GLsizei)scissor.extent.width, (GLsizei)scissor.extent.height);
@@ -966,7 +941,6 @@ void GraphicsAPI_OpenGL::SetPipeline(void *pipeline) {
 
     if (MS.sampleShadingEnable) {
         glEnable(GL_SAMPLE_SHADING);
-        PFNGLMINSAMPLESHADINGPROC glMinSampleShading = (PFNGLMINSAMPLESHADINGPROC)GetExtension("glMinSampleShading");  // 4.0+
         glMinSampleShading(MS.minSampleShading);
     } else {
         glDisable(GL_SAMPLE_SHADING);
@@ -974,7 +948,6 @@ void GraphicsAPI_OpenGL::SetPipeline(void *pipeline) {
 
     if (MS.sampleMask > 0) {
         glEnable(GL_SAMPLE_MASK);
-        PFNGLSAMPLEMASKIPROC glSampleMaski = (PFNGLSAMPLEMASKIPROC)GetExtension("glSampleMaski");  // 3.2+
         glSampleMaski(0, MS.sampleMask);
     } else {
         glDisable(GL_SAMPLE_MASK);
@@ -1005,7 +978,8 @@ void GraphicsAPI_OpenGL::SetPipeline(void *pipeline) {
 
     glDepthFunc(ToGLCompareOp(DSS.depthCompareOp));
 
-    PFNGLDEPTHBOUNDSEXTPROC glDepthBoundsEXT = (PFNGLDEPTHBOUNDSEXTPROC)GetExtension("glDepthBoundsEXT");  // EXT
+    // glad leaves glDepthBoundsEXT null unless the context supports GL_EXT_depth_bounds_test.
+
     if (glDepthBoundsEXT) {
         if (DSS.depthBoundsTestEnable) {
             glEnable(GL_DEPTH_BOUNDS_TEST_EXT);
@@ -1020,10 +994,6 @@ void GraphicsAPI_OpenGL::SetPipeline(void *pipeline) {
     } else {
         glDisable(GL_STENCIL_TEST);
     }
-
-    PFNGLSTENCILOPSEPARATEPROC glStencilOpSeparate = (PFNGLSTENCILOPSEPARATEPROC)GetExtension("glStencilOpSeparate");          // 2.0+
-    PFNGLSTENCILFUNCSEPARATEPROC glStencilFuncSeparate = (PFNGLSTENCILFUNCSEPARATEPROC)GetExtension("glStencilFuncSeparate");  // 2.0+
-    PFNGLSTENCILMASKSEPARATEPROC glStencilMaskSeparate = (PFNGLSTENCILMASKSEPARATEPROC)GetExtension("glStencilMaskSeparate");  // 2.0+
 
     glStencilOpSeparate(GL_FRONT,
                         ToGLStencilCompareOp(DSS.front.failOp),
@@ -1058,12 +1028,6 @@ void GraphicsAPI_OpenGL::SetPipeline(void *pipeline) {
     for (int i = 0; i < (int)CBS.attachments.size(); i++) {
         const ColorBlendAttachmentState &CBA = CBS.attachments[i];
 
-        PFNGLENABLEIPROC glEnablei = (PFNGLENABLEIPROC)GetExtension("glEnablei");                                                              // 3.0+
-        PFNGLDISABLEIPROC glDisablei = (PFNGLDISABLEIPROC)GetExtension("glDisablei");                                                          // 3.0+
-        PFNGLBLENDEQUATIONSEPARATEIPROC glBlendEquationSeparatei = (PFNGLBLENDEQUATIONSEPARATEIPROC)GetExtension("glBlendEquationSeparatei");  // 4.0+
-        PFNGLBLENDFUNCSEPARATEIPROC glBlendFuncSeparatei = (PFNGLBLENDFUNCSEPARATEIPROC)GetExtension("glBlendFuncSeparatei");                  // 4.0+
-        PFNGLCOLORMASKIPROC glColorMaski = (PFNGLCOLORMASKIPROC)GetExtension("glColorMaski");                                                  // 3.0+
-
         if (CBA.blendEnable) {
             glEnablei(GL_BLEND, i);
         } else {
@@ -1091,14 +1055,12 @@ void GraphicsAPI_OpenGL::SetDescriptor(const DescriptorInfo &descriptorInfo) {
     GLuint glResource = (GLuint)(uint64_t)descriptorInfo.resource;
     const GLuint &bindingIndex = descriptorInfo.bindingIndex;
     if (descriptorInfo.type == DescriptorInfo::Type::BUFFER) {
-        PFNGLBINDBUFFERRANGEPROC glBindBufferRange = (PFNGLBINDBUFFERRANGEPROC)GetExtension("glBindBufferRange");  // 3.0+
         size_t offset = AlignSizeForUniformBuffer(descriptorInfo.bufferOffset);
         glBindBufferRange(GL_UNIFORM_BUFFER, bindingIndex, glResource, (GLintptr)offset, (GLsizeiptr)descriptorInfo.bufferSize);
     } else if (descriptorInfo.type == DescriptorInfo::Type::IMAGE) {
         glActiveTexture(GL_TEXTURE0 + bindingIndex);
         glBindTexture(GetGLTextureTarget(images[glResource]), glResource);
     } else if (descriptorInfo.type == DescriptorInfo::Type::SAMPLER) {
-        PFNGLBINDSAMPLERPROC glBindSampler = (PFNGLBINDSAMPLERPROC)GetExtension("glBindSampler");  // 3.0+
         glBindSampler(bindingIndex, glResource);
     } else {
         std::cout << "ERROR: OPENGL: Unknown Descriptor Type." << std::endl;
@@ -1148,13 +1110,11 @@ void GraphicsAPI_OpenGL::SetIndexBuffer(void *indexBuffer) {
 }
 
 void GraphicsAPI_OpenGL::DrawIndexed(uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t vertexOffset, uint32_t firstInstance) {
-    PFNGLDRAWELEMENTSINSTANCEDBASEVERTEXBASEINSTANCEPROC glDrawElementsInstancedBaseVertexBaseInstance = (PFNGLDRAWELEMENTSINSTANCEDBASEVERTEXBASEINSTANCEPROC)GetExtension("glDrawElementsInstancedBaseVertexBaseInstance");  // 4.2+
     GLenum indexType = buffers[setIndexBuffer].stride == 4 ? GL_UNSIGNED_INT : GL_UNSIGNED_SHORT;
     glDrawElementsInstancedBaseVertexBaseInstance(ToGLTopology(pipelines[setPipeline].inputAssemblyState.topology), indexCount, indexType, nullptr, instanceCount, vertexOffset, firstInstance);
 }
 
 void GraphicsAPI_OpenGL::Draw(uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) {
-    PFNGLDRAWARRAYSINSTANCEDBASEINSTANCEPROC glDrawArraysInstancedBaseInstance = (PFNGLDRAWARRAYSINSTANCEDBASEINSTANCEPROC)GetExtension("glDrawArraysInstancedBaseInstance");  // 4.2+
     glDrawArraysInstancedBaseInstance(ToGLTopology(pipelines[setPipeline].inputAssemblyState.topology), firstVertex, vertexCount, instanceCount, firstInstance);
 }
 
