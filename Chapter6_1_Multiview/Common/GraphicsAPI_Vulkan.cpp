@@ -363,6 +363,9 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId syste
         std::cerr << "ERROR: VULKAN: Unable to find VK_KHR_multiview extension." << std::endl;
         DEBUG_BREAK;
     }
+    // Every device with VK_KHR_multiview supports its multiview feature, but the feature must still be enabled.
+    VkPhysicalDeviceMultiviewFeaturesKHR multiviewFeatures{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_FEATURES_KHR};
+    multiviewFeatures.multiview = VK_TRUE;
 #endif
 
     VkPhysicalDeviceFeatures features;
@@ -370,7 +373,11 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId syste
 
     VkDeviceCreateInfo deviceCI;
     deviceCI.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
+#if XR_TUTORIAL_ENABLE_MULTIVIEW
+    deviceCI.pNext = &multiviewFeatures;
+#else
     deviceCI.pNext = nullptr;
+#endif
     deviceCI.flags = 0;
     deviceCI.queueCreateInfoCount = static_cast<uint32_t>(deviceQueueCIs.size());
     deviceCI.pQueueCreateInfos = deviceQueueCIs.data();

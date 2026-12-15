@@ -432,7 +432,7 @@ In this section, we describe some of the background changes to the shaders and `
 
 .. only:: vulkan
 
-	First, add the ``VK_KHR_MULTIVIEW_EXTENSION_NAME`` or ``"VK_KHR_multiview"`` string to the device extensions list when creating the ``VkDevice``.
+	First, add the ``VK_KHR_MULTIVIEW_EXTENSION_NAME`` or ``"VK_KHR_multiview"`` string to the device extensions list when creating the ``VkDevice``, and enable the extension's ``multiview`` feature by chaining a ``VkPhysicalDeviceMultiviewFeatures`` structure with ``multiview`` set to ``VK_TRUE`` to the ``VkDeviceCreateInfo`` structure.
 
 	At pipeline creation, chain via the next pointer a ``VkRenderPassMultiviewCreateInfo`` structure to the ``VkRenderPassCreateInfo`` structure when creating the ``VkRenderPass``. Note that there is similar functionality for ``VK_KHR_dynamic_rendering``. The ``viewMask`` member specifies the number of views the rasterizer will broadcast to.
 
