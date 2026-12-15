@@ -68,8 +68,12 @@ if(ANDROID) # Android
     add_library(${PROJECT_NAME} SHARED ${SOURCES} ${HEADERS})
     add_dependencies(${PROJECT_NAME} XrApiLayer_core_validation)
     target_include_directories(
-        ${PROJECT_NAME} PRIVATE # In this repo
-                                ../Common/
+        ${PROJECT_NAME}
+        PRIVATE
+            # In this repo
+            ../Common/
+            # From OpenXR repo
+            "${openxr_SOURCE_DIR}/src/common"
     )
 
     # export ANativeActivity_onCreate for java to call.
@@ -125,8 +129,12 @@ else() # Windows / Linux
     endif()
 
     target_include_directories(
-        ${PROJECT_NAME} PRIVATE # In this repo
-                                ../Common/
+        ${PROJECT_NAME}
+        PRIVATE
+            # In this repo
+            ../Common/
+            # From OpenXR repo
+            "${openxr_SOURCE_DIR}/src/common"
     )
     target_link_libraries(${PROJECT_NAME} openxr_loader)
     add_dependencies(${PROJECT_NAME} XrApiLayer_core_validation)

@@ -7,7 +7,7 @@
 #include <GraphicsAPI_D3D11.h>
 #include <GraphicsAPI_D3D12.h>
 #include <GraphicsAPI_Vulkan.h>
-#include <xr_linear_algebra.h>
+#include <xr_linear.h>
 
 static HWND window;
 static bool g_WindowQuit = false;
@@ -192,7 +192,7 @@ void DrawTestObject() {
     // All matrices (including OpenXR's) are column-major, right-handed.
     XrMatrix4x4f proj;
     XrFovf fov = {-.5f, .5f, .5f, -.5f};
-    XrMatrix4x4f_CreateProjectionFov(&proj, OPENGL_ES, fov, 0.05f, 100.0f);
+    XrMatrix4x4f_CreateProjectionFov(&proj, GRAPHICS_OPENGL_ES, fov, 0.05f, 100.0f);
     XrMatrix4x4f toView;
     XrVector3f scale1m{1.0f, 1.0f, 1.0f};
     XrVector3f view_position = {0, 0, 0};
@@ -435,7 +435,7 @@ int main() {
         fov.angleDown = +(fov_deg_v / 2.0f);
 
         XrMatrix4x4f proj;
-        XrMatrix4x4f_CreateProjectionFov(&proj, D3D11, fov, 0.05f, 100.0f);
+        XrMatrix4x4f_CreateProjectionFov(&proj, GRAPHICS_D3D, fov, 0.05f, 100.0f);
 
         XrMatrix4x4f view = {
             1.0f, 0.0f, 0.0f, 0.0f,

@@ -32,7 +32,7 @@ PFN_xrLocateHandJointsEXT xrLocateHandJointsEXT = nullptr;
 
 // XR_DOCS_TAG_BEGIN_include_linear_algebra
 // include xr linear algebra for XrVector and XrMatrix classes.
-#include <xr_linear_algebra.h>
+#include <xr_linear.h>
 // Declare some useful operators for vectors:
 XrVector3f operator-(XrVector3f a, XrVector3f b) {
     return {a.x - b.x, a.y - b.y, a.z - b.z};
@@ -1318,7 +1318,7 @@ private:
             // Compute the view-projection transform.
             // All matrices (including OpenXR's) are column-major, right-handed.
             XrMatrix4x4f proj;
-            XrMatrix4x4f_CreateProjectionFov(&proj, m_apiType, views[i].fov, nearZ, farZ);
+            XrMatrix4x4f_CreateProjectionFov(&proj, ToXrLinearGraphicsAPI(m_apiType), views[i].fov, nearZ, farZ);
             XrMatrix4x4f toView;
             XrVector3f scale1m{1.0f, 1.0f, 1.0f};
             XrMatrix4x4f_CreateTranslationRotationScale(&toView, &views[i].pose.position, &views[i].pose.orientation, &scale1m);

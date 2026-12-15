@@ -49,7 +49,7 @@ set(ES_GLSL_SHADERS "../Shaders/VertexShader_GLES.glsl"
 
 # Windows
 add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
-target_include_directories(${PROJECT_NAME} PUBLIC "../Common/")
+target_include_directories(${PROJECT_NAME} PUBLIC "../Common/" "${openxr_SOURCE_DIR}/src/common")
 target_link_libraries(${PROJECT_NAME} openxr_loader)
 
 if(WIN32)

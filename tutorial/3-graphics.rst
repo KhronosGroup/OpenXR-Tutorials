@@ -1153,9 +1153,7 @@ Update the methods and members in the class. Copy the highlighted code:
 		void *m_pipeline = nullptr;
 	};
 
-To draw our geometry, we will need a simple mathematics library for vectors, matrices and the like. Download this header file and place it in the ``Common`` folder under the *workspace* directory:
-
-:download:`Common/xr_linear_algebra.h <../Common/xr_linear_algebra.h>`
+To draw our geometry, we will need a simple mathematics library for vectors, matrices and the like. We'll use ``xr_linear.h`` from the ``src/common`` folder of the OpenXR SDK, which ``CMakeLists.txt`` already adds to the include path.
 
 In ``main.cpp``, add the following code under the current header include statements:
 
