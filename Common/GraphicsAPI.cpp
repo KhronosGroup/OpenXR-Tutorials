@@ -13,6 +13,8 @@ bool CheckGraphicsAPI_TypeIsValidForPlatform(GraphicsAPI_Type type) {
     return (type == OPENGL) || (type == VULKAN);
 #elif defined(XR_USE_PLATFORM_ANDROID) || defined(XR_USE_PLATFORM_XCB) || defined(XR_USE_PLATFORM_WAYLAND)
     return (type == OPENGL_ES) || (type == VULKAN);
+#elif defined(__APPLE__)
+    return (type == VULKAN);
 #endif
     return false;
 }
