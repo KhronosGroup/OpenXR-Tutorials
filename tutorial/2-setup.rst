@@ -568,7 +568,7 @@ The final event type, ``XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED``, in the above
 Below is a table describing the states of :openxr_ref:`XrSessionState`:
 
 +-------------------------------+-------------------------------------------------------------------------------------------------------------------------+
-| Event Type                    | Description                                                                                                             |
+| State                         | Description                                                                                                             |
 +-------------------------------+-------------------------------------------------------------------------------------------------------------------------+
 | XR_SESSION_STATE_UNKNOWN      | This is an unknown, pseudo-default state and should not be returned by the runtime.                                     |
 +-------------------------------+-------------------------------------------------------------------------------------------------------------------------+
