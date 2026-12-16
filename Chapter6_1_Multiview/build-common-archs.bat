@@ -22,8 +22,7 @@ tar -a -cf build\common_archs\Chapter6_1_Multiview_Common_D3D11.zip ^
     Common/GraphicsAPI_D3D11.h ^
     Common/HelperFunctions.h ^
     Common/OpenXRDebugUtils.h ^
-    Common/OpenXRHelper.h ^
-    Common/xr_linear_algebra.h
+    Common/OpenXRHelper.h
 
 SHIFT
 GOTO LOOP
@@ -40,8 +39,7 @@ tar -a -cf build\common_archs\Chapter6_1_Multiview_Common_D3D12.zip ^
     Common/GraphicsAPI_D3D12.h ^
     Common/HelperFunctions.h ^
     Common/OpenXRDebugUtils.h ^
-    Common/OpenXRHelper.h ^
-    Common/xr_linear_algebra.h
+    Common/OpenXRHelper.h
 
 SHIFT
 GOTO LOOP
@@ -57,8 +55,7 @@ tar -a -cf build\common_archs\Chapter6_1_Multiview_Common_OpenGL.zip ^
     Common/GraphicsAPI_OpenGL.h ^
     Common/HelperFunctions.h ^
     Common/OpenXRDebugUtils.h ^
-    Common/OpenXRHelper.h ^
-    Common/xr_linear_algebra.h
+    Common/OpenXRHelper.h
 
 SHIFT
 GOTO LOOP
@@ -74,8 +71,7 @@ tar -a -cf build\common_archs\Chapter6_1_Multiview_Common_OpenGL_ES.zip ^
     Common/GraphicsAPI_OpenGL_ES.h ^
     Common/HelperFunctions.h ^
     Common/OpenXRDebugUtils.h ^
-    Common/OpenXRHelper.h ^
-    Common/xr_linear_algebra.h
+    Common/OpenXRHelper.h
 
 SHIFT
 GOTO LOOP
@@ -91,8 +87,7 @@ tar -a -cf build\common_archs\Chapter6_1_Multiview_Common_Vulkan.zip ^
     Common/GraphicsAPI_Vulkan.h ^
     Common/HelperFunctions.h ^
     Common/OpenXRDebugUtils.h ^
-    Common/OpenXRHelper.h ^
-    Common/xr_linear_algebra.h
+    Common/OpenXRHelper.h
 
 SHIFT
 GOTO LOOP
@@ -117,5 +112,4 @@ tar -a -cf build\common_archs\Chapter6_1_Multiview_Common.zip ^
     Common/GraphicsAPI_Vulkan.h ^
     Common/HelperFunctions.h ^
     Common/OpenXRDebugUtils.h ^
-    Common/OpenXRHelper.h ^
-    Common/xr_linear_algebra.h
+    Common/OpenXRHelper.h

@@ -451,7 +451,7 @@ private:
     XrSystemProperties m_systemProperties = {XR_TYPE_SYSTEM_PROPERTIES};
 
     GraphicsAPI_Type m_apiType = UNKNOWN;
-    std::unique_ptr<GraphicsAPI> m_graphicsAPI = nullptr;
+    std::unique_ptr<GraphicsAPIBase> m_graphicsAPI = nullptr;
 
     XrSession m_session = {};
     XrSessionState m_sessionState = XR_SESSION_STATE_UNKNOWN;

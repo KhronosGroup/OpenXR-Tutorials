@@ -25,65 +25,65 @@
         }                     \
     }
 
-static D3D11_BIND_FLAG ToD3D11BindFlag(GraphicsAPI::BufferCreateInfo::Type type) {
+static D3D11_BIND_FLAG ToD3D11BindFlag(GraphicsAPIBase::BufferCreateInfo::Type type) {
     switch (type) {
-    case GraphicsAPI::BufferCreateInfo::Type::VERTEX: {
+    case GraphicsAPIBase::BufferCreateInfo::Type::VERTEX: {
         return D3D11_BIND_VERTEX_BUFFER;
     }
-    case GraphicsAPI::BufferCreateInfo::Type::INDEX: {
+    case GraphicsAPIBase::BufferCreateInfo::Type::INDEX: {
         return D3D11_BIND_INDEX_BUFFER;
     }
-    case GraphicsAPI::BufferCreateInfo::Type::UNIFORM:
+    case GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM:
     default: {
         return D3D11_BIND_CONSTANT_BUFFER;
     }
     };
 }
 
-static D3D11_TEXTURE_ADDRESS_MODE ToD3D11TextureAddressMode(GraphicsAPI::SamplerCreateInfo::AddressMode addressMode) {
-    if (addressMode == GraphicsAPI::SamplerCreateInfo::AddressMode::CLAMP_TO_BORDER) {
-        if (addressMode == GraphicsAPI::SamplerCreateInfo::AddressMode::CLAMP_TO_EDGE) {
+static D3D11_TEXTURE_ADDRESS_MODE ToD3D11TextureAddressMode(GraphicsAPIBase::SamplerCreateInfo::AddressMode addressMode) {
+    if (addressMode == GraphicsAPIBase::SamplerCreateInfo::AddressMode::CLAMP_TO_BORDER) {
+        if (addressMode == GraphicsAPIBase::SamplerCreateInfo::AddressMode::CLAMP_TO_EDGE) {
             return D3D11_TEXTURE_ADDRESS_CLAMP;
         }
     }
-    if (addressMode == GraphicsAPI::SamplerCreateInfo::AddressMode::REPEAT) {
+    if (addressMode == GraphicsAPIBase::SamplerCreateInfo::AddressMode::REPEAT) {
         return D3D11_TEXTURE_ADDRESS_WRAP;
     }
-    if (addressMode == GraphicsAPI::SamplerCreateInfo::AddressMode::MIRROR_CLAMP_TO_EDGE) {
-        if (addressMode == GraphicsAPI::SamplerCreateInfo::AddressMode::MIRRORED_REPEAT) {
+    if (addressMode == GraphicsAPIBase::SamplerCreateInfo::AddressMode::MIRROR_CLAMP_TO_EDGE) {
+        if (addressMode == GraphicsAPIBase::SamplerCreateInfo::AddressMode::MIRRORED_REPEAT) {
             return D3D11_TEXTURE_ADDRESS_MIRROR;
         }
     }
     return D3D11_TEXTURE_ADDRESS_WRAP;
 }
 
-static D3D11_FILTER ToD3D11Filter(GraphicsAPI::SamplerCreateInfo::Filter filter) {
-    if (filter == GraphicsAPI::SamplerCreateInfo::Filter::LINEAR)
+static D3D11_FILTER ToD3D11Filter(GraphicsAPIBase::SamplerCreateInfo::Filter filter) {
+    if (filter == GraphicsAPIBase::SamplerCreateInfo::Filter::LINEAR)
         return D3D11_FILTER_ANISOTROPIC;
     return D3D11_FILTER_MIN_MAG_MIP_POINT;
 }
 
-static D3D11_COMPARISON_FUNC ToD3D11Comparison(GraphicsAPI::CompareOp compareOp) {
+static D3D11_COMPARISON_FUNC ToD3D11Comparison(GraphicsAPIBase::CompareOp compareOp) {
     switch (compareOp) {
-    case GraphicsAPI::CompareOp::ALWAYS: {
+    case GraphicsAPIBase::CompareOp::ALWAYS: {
         return D3D11_COMPARISON_ALWAYS;
     }
-    case GraphicsAPI::CompareOp::LESS: {
+    case GraphicsAPIBase::CompareOp::LESS: {
         return D3D11_COMPARISON_LESS;
     }
-    case GraphicsAPI::CompareOp::EQUAL: {
+    case GraphicsAPIBase::CompareOp::EQUAL: {
         return D3D11_COMPARISON_EQUAL;
     }
-    case GraphicsAPI::CompareOp::LESS_OR_EQUAL: {
+    case GraphicsAPIBase::CompareOp::LESS_OR_EQUAL: {
         return D3D11_COMPARISON_LESS_EQUAL;
     }
-    case GraphicsAPI::CompareOp::GREATER: {
+    case GraphicsAPIBase::CompareOp::GREATER: {
         return D3D11_COMPARISON_GREATER;
     }
-    case GraphicsAPI::CompareOp::NOT_EQUAL: {
+    case GraphicsAPIBase::CompareOp::NOT_EQUAL: {
         return D3D11_COMPARISON_NOT_EQUAL;
     }
-    case GraphicsAPI::CompareOp::GREATER_OR_EQUAL: {
+    case GraphicsAPIBase::CompareOp::GREATER_OR_EQUAL: {
         return D3D11_COMPARISON_GREATER_EQUAL;
     }
     default:
@@ -92,30 +92,30 @@ static D3D11_COMPARISON_FUNC ToD3D11Comparison(GraphicsAPI::CompareOp compareOp)
     return D3D11_COMPARISON_LESS;
 }
 
-static D3D11_STENCIL_OP ToD3D11StencilOp(GraphicsAPI::StencilOp stencilOp) {
+static D3D11_STENCIL_OP ToD3D11StencilOp(GraphicsAPIBase::StencilOp stencilOp) {
     switch (stencilOp) {
-    case GraphicsAPI::StencilOp::KEEP: {
+    case GraphicsAPIBase::StencilOp::KEEP: {
         return D3D11_STENCIL_OP_KEEP;
     }
-    case GraphicsAPI::StencilOp::ZERO: {
+    case GraphicsAPIBase::StencilOp::ZERO: {
         return D3D11_STENCIL_OP_ZERO;
     }
-    case GraphicsAPI::StencilOp::REPLACE: {
+    case GraphicsAPIBase::StencilOp::REPLACE: {
         return D3D11_STENCIL_OP_REPLACE;
     }
-    case GraphicsAPI::StencilOp::INCREMENT_AND_CLAMP: {
+    case GraphicsAPIBase::StencilOp::INCREMENT_AND_CLAMP: {
         return D3D11_STENCIL_OP_INCR_SAT;
     }
-    case GraphicsAPI::StencilOp::DECREMENT_AND_CLAMP: {
+    case GraphicsAPIBase::StencilOp::DECREMENT_AND_CLAMP: {
         return D3D11_STENCIL_OP_DECR_SAT;
     }
-    case GraphicsAPI::StencilOp::INVERT: {
+    case GraphicsAPIBase::StencilOp::INVERT: {
         return D3D11_STENCIL_OP_INVERT;
     }
-    case GraphicsAPI::StencilOp::INCREMENT_AND_WRAP: {
+    case GraphicsAPIBase::StencilOp::INCREMENT_AND_WRAP: {
         return D3D11_STENCIL_OP_INCR;
     }
-    case GraphicsAPI::StencilOp::DECREMENT_AND_WRAP: {
+    case GraphicsAPIBase::StencilOp::DECREMENT_AND_WRAP: {
         return D3D11_STENCIL_OP_DECR;
     }
     default:
@@ -124,57 +124,57 @@ static D3D11_STENCIL_OP ToD3D11StencilOp(GraphicsAPI::StencilOp stencilOp) {
     return D3D11_STENCIL_OP_KEEP;
 }
 
-static D3D11_BLEND ToD3D11_BLEND(GraphicsAPI::BlendFactor blend) {
+static D3D11_BLEND ToD3D11_BLEND(GraphicsAPIBase::BlendFactor blend) {
     switch (blend) {
     default:
-    case GraphicsAPI::BlendFactor::ZERO:
+    case GraphicsAPIBase::BlendFactor::ZERO:
         return D3D11_BLEND_ZERO;
-    case GraphicsAPI::BlendFactor::ONE:
+    case GraphicsAPIBase::BlendFactor::ONE:
         return D3D11_BLEND_ONE;
-    case GraphicsAPI::BlendFactor::SRC_COLOR:
+    case GraphicsAPIBase::BlendFactor::SRC_COLOR:
         return D3D11_BLEND_SRC_COLOR;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_SRC_COLOR:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_COLOR:
         return D3D11_BLEND_INV_SRC_COLOR;
-    case GraphicsAPI::BlendFactor::DST_COLOR:
+    case GraphicsAPIBase::BlendFactor::DST_COLOR:
         return D3D11_BLEND_DEST_COLOR;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_DST_COLOR:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_DST_COLOR:
         return D3D11_BLEND_INV_DEST_COLOR;
-    case GraphicsAPI::BlendFactor::SRC_ALPHA:
+    case GraphicsAPIBase::BlendFactor::SRC_ALPHA:
         return D3D11_BLEND_SRC_ALPHA;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_SRC_ALPHA:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_ALPHA:
         return D3D11_BLEND_INV_SRC_ALPHA;
-    case GraphicsAPI::BlendFactor::DST_ALPHA:
+    case GraphicsAPIBase::BlendFactor::DST_ALPHA:
         return D3D11_BLEND_DEST_ALPHA;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_DST_ALPHA:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_DST_ALPHA:
         return D3D11_BLEND_INV_DEST_ALPHA;
     }
 }
 
-static DXGI_FORMAT ToDXGI_FORMAT(GraphicsAPI::VertexType type) {
+static DXGI_FORMAT ToDXGI_FORMAT(GraphicsAPIBase::VertexType type) {
     switch (type) {
-    case GraphicsAPI::VertexType::FLOAT:
+    case GraphicsAPIBase::VertexType::FLOAT:
         return DXGI_FORMAT_R32_FLOAT;
-    case GraphicsAPI::VertexType::VEC2:
+    case GraphicsAPIBase::VertexType::VEC2:
         return DXGI_FORMAT_R32G32_FLOAT;
-    case GraphicsAPI::VertexType::VEC3:
+    case GraphicsAPIBase::VertexType::VEC3:
         return DXGI_FORMAT_R32G32B32_FLOAT;
-    case GraphicsAPI::VertexType::VEC4:
+    case GraphicsAPIBase::VertexType::VEC4:
         return DXGI_FORMAT_R32G32B32A32_FLOAT;
-    case GraphicsAPI::VertexType::INT:
+    case GraphicsAPIBase::VertexType::INT:
         return DXGI_FORMAT_R32_SINT;
-    case GraphicsAPI::VertexType::IVEC2:
+    case GraphicsAPIBase::VertexType::IVEC2:
         return DXGI_FORMAT_R32G32_SINT;
-    case GraphicsAPI::VertexType::IVEC3:
+    case GraphicsAPIBase::VertexType::IVEC3:
         return DXGI_FORMAT_R32G32B32_SINT;
-    case GraphicsAPI::VertexType::IVEC4:
+    case GraphicsAPIBase::VertexType::IVEC4:
         return DXGI_FORMAT_R32G32B32A32_SINT;
-    case GraphicsAPI::VertexType::UINT:
+    case GraphicsAPIBase::VertexType::UINT:
         return DXGI_FORMAT_R32_UINT;
-    case GraphicsAPI::VertexType::UVEC2:
+    case GraphicsAPIBase::VertexType::UVEC2:
         return DXGI_FORMAT_R32G32_UINT;
-    case GraphicsAPI::VertexType::UVEC3:
+    case GraphicsAPIBase::VertexType::UVEC3:
         return DXGI_FORMAT_R32G32B32_UINT;
-    case GraphicsAPI::VertexType::UVEC4:
+    case GraphicsAPIBase::VertexType::UVEC4:
         return DXGI_FORMAT_R32G32B32A32_UINT;
     default:
         return DXGI_FORMAT_UNKNOWN;
@@ -566,7 +566,7 @@ void *GraphicsAPI_D3D11::CreateBuffer(const BufferCreateInfo &bufferCI) {
     initData.SysMemPitch = (UINT)bufferCI.stride;
     initData.SysMemSlicePitch = 0;
     bool cpu_access = true;
-    //(bufferCI.type == GraphicsAPI::BufferCreateInfo::Type::UNIFORM);
+    //(bufferCI.type == GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM);
 
     D3D11_BUFFER_DESC desc{};
     desc.ByteWidth = (UINT)(bufferCI.size);

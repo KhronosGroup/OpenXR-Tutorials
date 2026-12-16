@@ -8,7 +8,7 @@
 #include <GraphicsAPI.h>
 
 #if defined(XR_USE_GRAPHICS_API_D3D11)
-class GraphicsAPI_D3D11 : public GraphicsAPI {
+class GraphicsAPI_D3D11 : public GraphicsAPIBase {
 public:
     GraphicsAPI_D3D11();
     GraphicsAPI_D3D11(XrInstance m_xrInstance, XrSystemId systemId);

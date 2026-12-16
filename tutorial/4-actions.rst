@@ -329,7 +329,7 @@ We will add two more functions after the definition of ``PollActions`` to enable
 
 We will now draw some geometry to represent the controller poses. We already have a mathematics library from a previous chapter, but we will need a couple more headers for ``std::min()``, ``std::max()`` and for generating pseudo-random colors.
 
-Add this after ``#include <xr_linear_algebra.h>``:
+Add this after ``#include <xr_linear.h>``:
 
 .. literalinclude:: ../Chapter4/main.cpp
 	:language: cpp

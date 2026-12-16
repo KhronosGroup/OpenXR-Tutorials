@@ -109,6 +109,7 @@
 
 // OpenXR Helper
 #include <OpenXRHelper.h>
+#include <xr_linear.h>
 
 enum GraphicsAPI_Type : uint8_t {
     UNKNOWN,
@@ -123,7 +124,21 @@ bool CheckGraphicsAPI_TypeIsValidForPlatform(GraphicsAPI_Type type);
 
 const char* GetGraphicsAPIInstanceExtensionString(GraphicsAPI_Type type);
 
-class GraphicsAPI {
+// xr_linear.h's projection functions take its own GraphicsAPI enum.
+inline GraphicsAPI ToXrLinearGraphicsAPI(GraphicsAPI_Type type) {
+    switch (type) {
+    case VULKAN:
+        return GRAPHICS_VULKAN;
+    case OPENGL:
+        return GRAPHICS_OPENGL;
+    case OPENGL_ES:
+        return GRAPHICS_OPENGL_ES;
+    default:
+        return GRAPHICS_D3D;  // D3D11, D3D12, UNKNOWN
+    }
+}
+
+class GraphicsAPIBase {
 public:
 // Pipeline Helpers
 #pragma region Pipeline Helpers
@@ -470,7 +485,7 @@ public:
     };
 
 public:
-    virtual ~GraphicsAPI() = default;
+    virtual ~GraphicsAPIBase() = default;
 
     int64_t SelectColorSwapchainFormat(const std::vector<int64_t>& formats);
     int64_t SelectDepthSwapchainFormat(const std::vector<int64_t>& formats);

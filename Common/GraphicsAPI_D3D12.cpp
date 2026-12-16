@@ -25,129 +25,129 @@
         }                     \
     }
 
-static D3D12_FILTER ToD3D12Filter(GraphicsAPI::SamplerCreateInfo::Filter magFilter, GraphicsAPI::SamplerCreateInfo::Filter minFilter, GraphicsAPI::SamplerCreateInfo::MipmapMode mipmapMode, bool anisotropic) {
+static D3D12_FILTER ToD3D12Filter(GraphicsAPIBase::SamplerCreateInfo::Filter magFilter, GraphicsAPIBase::SamplerCreateInfo::Filter minFilter, GraphicsAPIBase::SamplerCreateInfo::MipmapMode mipmapMode, bool anisotropic) {
     if (anisotropic)
         return D3D12_FILTER_ANISOTROPIC;
 
     uint32_t res = 0;
-    if (mipmapMode == GraphicsAPI::SamplerCreateInfo::MipmapMode::LINEAR)
+    if (mipmapMode == GraphicsAPIBase::SamplerCreateInfo::MipmapMode::LINEAR)
         res += 1;
-    if (magFilter == GraphicsAPI::SamplerCreateInfo::Filter::LINEAR)
+    if (magFilter == GraphicsAPIBase::SamplerCreateInfo::Filter::LINEAR)
         res += 4;
-    if (minFilter == GraphicsAPI::SamplerCreateInfo::Filter::LINEAR)
+    if (minFilter == GraphicsAPIBase::SamplerCreateInfo::Filter::LINEAR)
         res += 16;
 
     return static_cast<D3D12_FILTER>(res);
 }
 
-static DXGI_FORMAT ToDXGI_FORMAT(GraphicsAPI::VertexType type) {
+static DXGI_FORMAT ToDXGI_FORMAT(GraphicsAPIBase::VertexType type) {
     switch (type) {
-    case GraphicsAPI::VertexType::FLOAT:
+    case GraphicsAPIBase::VertexType::FLOAT:
         return DXGI_FORMAT_R32_FLOAT;
-    case GraphicsAPI::VertexType::VEC2:
+    case GraphicsAPIBase::VertexType::VEC2:
         return DXGI_FORMAT_R32G32_FLOAT;
-    case GraphicsAPI::VertexType::VEC3:
+    case GraphicsAPIBase::VertexType::VEC3:
         return DXGI_FORMAT_R32G32B32_FLOAT;
-    case GraphicsAPI::VertexType::VEC4:
+    case GraphicsAPIBase::VertexType::VEC4:
         return DXGI_FORMAT_R32G32B32A32_FLOAT;
-    case GraphicsAPI::VertexType::INT:
+    case GraphicsAPIBase::VertexType::INT:
         return DXGI_FORMAT_R32_SINT;
-    case GraphicsAPI::VertexType::IVEC2:
+    case GraphicsAPIBase::VertexType::IVEC2:
         return DXGI_FORMAT_R32G32_SINT;
-    case GraphicsAPI::VertexType::IVEC3:
+    case GraphicsAPIBase::VertexType::IVEC3:
         return DXGI_FORMAT_R32G32B32_SINT;
-    case GraphicsAPI::VertexType::IVEC4:
+    case GraphicsAPIBase::VertexType::IVEC4:
         return DXGI_FORMAT_R32G32B32A32_SINT;
-    case GraphicsAPI::VertexType::UINT:
+    case GraphicsAPIBase::VertexType::UINT:
         return DXGI_FORMAT_R32_UINT;
-    case GraphicsAPI::VertexType::UVEC2:
+    case GraphicsAPIBase::VertexType::UVEC2:
         return DXGI_FORMAT_R32G32_UINT;
-    case GraphicsAPI::VertexType::UVEC3:
+    case GraphicsAPIBase::VertexType::UVEC3:
         return DXGI_FORMAT_R32G32B32_UINT;
-    case GraphicsAPI::VertexType::UVEC4:
+    case GraphicsAPIBase::VertexType::UVEC4:
         return DXGI_FORMAT_R32G32B32A32_UINT;
     default:
         return DXGI_FORMAT_UNKNOWN;
     }
 }
 
-static D3D12_BLEND ToD3D12_BLEND(GraphicsAPI::BlendFactor blend) {
+static D3D12_BLEND ToD3D12_BLEND(GraphicsAPIBase::BlendFactor blend) {
     switch (blend) {
     default:
-    case GraphicsAPI::BlendFactor::ZERO:
+    case GraphicsAPIBase::BlendFactor::ZERO:
         return D3D12_BLEND_ZERO;
-    case GraphicsAPI::BlendFactor::ONE:
+    case GraphicsAPIBase::BlendFactor::ONE:
         return D3D12_BLEND_ONE;
-    case GraphicsAPI::BlendFactor::SRC_COLOR:
+    case GraphicsAPIBase::BlendFactor::SRC_COLOR:
         return D3D12_BLEND_SRC_COLOR;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_SRC_COLOR:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_COLOR:
         return D3D12_BLEND_INV_SRC_COLOR;
-    case GraphicsAPI::BlendFactor::DST_COLOR:
+    case GraphicsAPIBase::BlendFactor::DST_COLOR:
         return D3D12_BLEND_DEST_COLOR;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_DST_COLOR:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_DST_COLOR:
         return D3D12_BLEND_INV_DEST_COLOR;
-    case GraphicsAPI::BlendFactor::SRC_ALPHA:
+    case GraphicsAPIBase::BlendFactor::SRC_ALPHA:
         return D3D12_BLEND_SRC_ALPHA;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_SRC_ALPHA:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_ALPHA:
         return D3D12_BLEND_INV_SRC_ALPHA;
-    case GraphicsAPI::BlendFactor::DST_ALPHA:
+    case GraphicsAPIBase::BlendFactor::DST_ALPHA:
         return D3D12_BLEND_DEST_ALPHA;
-    case GraphicsAPI::BlendFactor::ONE_MINUS_DST_ALPHA:
+    case GraphicsAPIBase::BlendFactor::ONE_MINUS_DST_ALPHA:
         return D3D12_BLEND_INV_DEST_ALPHA;
     }
 }
 
-static D3D12_LOGIC_OP ToD3D12_LOGIC_OP(GraphicsAPI::LogicOp logic) {
+static D3D12_LOGIC_OP ToD3D12_LOGIC_OP(GraphicsAPIBase::LogicOp logic) {
     switch (logic) {
     default:
-    case GraphicsAPI::LogicOp::CLEAR:
+    case GraphicsAPIBase::LogicOp::CLEAR:
         return D3D12_LOGIC_OP_CLEAR;
-    case GraphicsAPI::LogicOp::AND:
+    case GraphicsAPIBase::LogicOp::AND:
         return D3D12_LOGIC_OP_AND;
-    case GraphicsAPI::LogicOp::AND_REVERSE:
+    case GraphicsAPIBase::LogicOp::AND_REVERSE:
         return D3D12_LOGIC_OP_AND_REVERSE;
-    case GraphicsAPI::LogicOp::COPY:
+    case GraphicsAPIBase::LogicOp::COPY:
         return D3D12_LOGIC_OP_COPY;
-    case GraphicsAPI::LogicOp::AND_INVERTED:
+    case GraphicsAPIBase::LogicOp::AND_INVERTED:
         return D3D12_LOGIC_OP_AND_INVERTED;
-    case GraphicsAPI::LogicOp::NO_OP:
+    case GraphicsAPIBase::LogicOp::NO_OP:
         return D3D12_LOGIC_OP_NOOP;
-    case GraphicsAPI::LogicOp::XOR:
+    case GraphicsAPIBase::LogicOp::XOR:
         return D3D12_LOGIC_OP_XOR;
-    case GraphicsAPI::LogicOp::OR:
+    case GraphicsAPIBase::LogicOp::OR:
         return D3D12_LOGIC_OP_OR;
-    case GraphicsAPI::LogicOp::NOR:
+    case GraphicsAPIBase::LogicOp::NOR:
         return D3D12_LOGIC_OP_NOR;
-    case GraphicsAPI::LogicOp::EQUIVALENT:
+    case GraphicsAPIBase::LogicOp::EQUIVALENT:
         return D3D12_LOGIC_OP_EQUIV;
-    case GraphicsAPI::LogicOp::INVERT:
+    case GraphicsAPIBase::LogicOp::INVERT:
         return D3D12_LOGIC_OP_INVERT;
-    case GraphicsAPI::LogicOp::OR_REVERSE:
+    case GraphicsAPIBase::LogicOp::OR_REVERSE:
         return D3D12_LOGIC_OP_OR_REVERSE;
-    case GraphicsAPI::LogicOp::COPY_INVERTED:
+    case GraphicsAPIBase::LogicOp::COPY_INVERTED:
         return D3D12_LOGIC_OP_COPY_INVERTED;
-    case GraphicsAPI::LogicOp::OR_INVERTED:
+    case GraphicsAPIBase::LogicOp::OR_INVERTED:
         return D3D12_LOGIC_OP_OR_INVERTED;
-    case GraphicsAPI::LogicOp::NAND:
+    case GraphicsAPIBase::LogicOp::NAND:
         return D3D12_LOGIC_OP_NAND;
-    case GraphicsAPI::LogicOp::SET:
+    case GraphicsAPIBase::LogicOp::SET:
         return D3D12_LOGIC_OP_SET;
     }
 }
 
-static D3D12_PRIMITIVE_TOPOLOGY ToD3D12_PRIMITIVE_TOPOLOGY(GraphicsAPI::PrimitiveTopology topology) {
+static D3D12_PRIMITIVE_TOPOLOGY ToD3D12_PRIMITIVE_TOPOLOGY(GraphicsAPIBase::PrimitiveTopology topology) {
     switch (topology) {
-    case GraphicsAPI::PrimitiveTopology::POINT_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::POINT_LIST:
         return D3D_PRIMITIVE_TOPOLOGY_POINTLIST;
-    case GraphicsAPI::PrimitiveTopology::LINE_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::LINE_LIST:
         return D3D_PRIMITIVE_TOPOLOGY_LINELIST;
-    case GraphicsAPI::PrimitiveTopology::LINE_STRIP:
+    case GraphicsAPIBase::PrimitiveTopology::LINE_STRIP:
         return D3D_PRIMITIVE_TOPOLOGY_LINESTRIP;
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_LIST:
         return D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_STRIP:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_STRIP:
         return D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP;
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_FAN:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_FAN:
         return D3D_PRIMITIVE_TOPOLOGY_UNDEFINED;
     default:
         return D3D_PRIMITIVE_TOPOLOGY_UNDEFINED;
@@ -824,16 +824,16 @@ void *GraphicsAPI_D3D12::CreatePipeline(const PipelineCreateInfo &pipelineCI) {
 
     // InputAssembly
     switch (pipelineCI.inputAssemblyState.topology) {
-    case GraphicsAPI::PrimitiveTopology::POINT_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::POINT_LIST:
         GPSD.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT;
         break;
-    case GraphicsAPI::PrimitiveTopology::LINE_LIST:
-    case GraphicsAPI::PrimitiveTopology::LINE_STRIP:
+    case GraphicsAPIBase::PrimitiveTopology::LINE_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::LINE_STRIP:
         GPSD.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE;
         break;
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_LIST:
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_STRIP:
-    case GraphicsAPI::PrimitiveTopology::TRIANGLE_FAN:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_LIST:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_STRIP:
+    case GraphicsAPIBase::PrimitiveTopology::TRIANGLE_FAN:
         GPSD.PrimitiveTopologyType = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE;
         break;
     default:
@@ -845,7 +845,7 @@ void *GraphicsAPI_D3D12::CreatePipeline(const PipelineCreateInfo &pipelineCI) {
     GPSD.StreamOutput = {};
 
     // Rasterisation
-    GPSD.RasterizerState.FillMode = pipelineCI.rasterisationState.polygonMode == GraphicsAPI::PolygonMode::LINE ? D3D12_FILL_MODE_WIREFRAME : D3D12_FILL_MODE_SOLID;
+    GPSD.RasterizerState.FillMode = pipelineCI.rasterisationState.polygonMode == GraphicsAPIBase::PolygonMode::LINE ? D3D12_FILL_MODE_WIREFRAME : D3D12_FILL_MODE_SOLID;
     GPSD.RasterizerState.CullMode = static_cast<D3D12_CULL_MODE>(static_cast<uint32_t>(pipelineCI.rasterisationState.cullMode) % 3 + 1);  //%3 because d3d12 has no FRONT_AND_BACK
     GPSD.RasterizerState.FrontCounterClockwise = !static_cast<bool>(pipelineCI.rasterisationState.frontFace);
     GPSD.RasterizerState.DepthBias = static_cast<INT>(pipelineCI.rasterisationState.depthBiasConstantFactor);

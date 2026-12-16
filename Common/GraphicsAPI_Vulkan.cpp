@@ -40,49 +40,49 @@ static bool MemoryTypeFromProperties(VkPhysicalDeviceMemoryProperties memoryProp
     return false;
 };
 
-static VkFormat ToVkFormat(GraphicsAPI::VertexType type) {
+static VkFormat ToVkFormat(GraphicsAPIBase::VertexType type) {
     switch (type) {
-    case GraphicsAPI::VertexType::FLOAT:
+    case GraphicsAPIBase::VertexType::FLOAT:
         return VK_FORMAT_R32_SFLOAT;
-    case GraphicsAPI::VertexType::VEC2:
+    case GraphicsAPIBase::VertexType::VEC2:
         return VK_FORMAT_R32G32_SFLOAT;
-    case GraphicsAPI::VertexType::VEC3:
+    case GraphicsAPIBase::VertexType::VEC3:
         return VK_FORMAT_R32G32B32_SFLOAT;
-    case GraphicsAPI::VertexType::VEC4:
+    case GraphicsAPIBase::VertexType::VEC4:
         return VK_FORMAT_R32G32B32A32_SFLOAT;
-    case GraphicsAPI::VertexType::INT:
+    case GraphicsAPIBase::VertexType::INT:
         return VK_FORMAT_R32_SINT;
-    case GraphicsAPI::VertexType::IVEC2:
+    case GraphicsAPIBase::VertexType::IVEC2:
         return VK_FORMAT_R32G32_SINT;
-    case GraphicsAPI::VertexType::IVEC3:
+    case GraphicsAPIBase::VertexType::IVEC3:
         return VK_FORMAT_R32G32B32_SINT;
-    case GraphicsAPI::VertexType::IVEC4:
+    case GraphicsAPIBase::VertexType::IVEC4:
         return VK_FORMAT_R32G32B32A32_SINT;
-    case GraphicsAPI::VertexType::UINT:
+    case GraphicsAPIBase::VertexType::UINT:
         return VK_FORMAT_R32_UINT;
-    case GraphicsAPI::VertexType::UVEC2:
+    case GraphicsAPIBase::VertexType::UVEC2:
         return VK_FORMAT_R32G32_UINT;
-    case GraphicsAPI::VertexType::UVEC3:
+    case GraphicsAPIBase::VertexType::UVEC3:
         return VK_FORMAT_R32G32B32_UINT;
-    case GraphicsAPI::VertexType::UVEC4:
+    case GraphicsAPIBase::VertexType::UVEC4:
         return VK_FORMAT_R32G32B32A32_UINT;
     default:
         return VK_FORMAT_UNDEFINED;
     }
 }
-VkDescriptorType ToVkDescrtiptorType(const GraphicsAPI::DescriptorInfo &descInfo) {
+VkDescriptorType ToVkDescrtiptorType(const GraphicsAPIBase::DescriptorInfo &descInfo) {
     VkDescriptorType vkType;
     switch (descInfo.type) {
     default:
-    case GraphicsAPI::DescriptorInfo::Type::BUFFER: {
+    case GraphicsAPIBase::DescriptorInfo::Type::BUFFER: {
         vkType = descInfo.readWrite ? VK_DESCRIPTOR_TYPE_STORAGE_BUFFER : VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
         break;
     }
-    case GraphicsAPI::DescriptorInfo::Type::IMAGE: {
+    case GraphicsAPIBase::DescriptorInfo::Type::IMAGE: {
         vkType = descInfo.readWrite ? VK_DESCRIPTOR_TYPE_STORAGE_IMAGE : VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
         break;
     }
-    case GraphicsAPI::DescriptorInfo::Type::SAMPLER: {
+    case GraphicsAPIBase::DescriptorInfo::Type::SAMPLER: {
         vkType = VK_DESCRIPTOR_TYPE_SAMPLER;
         break;
     }

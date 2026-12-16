@@ -32,7 +32,7 @@ PFN_xrLocateHandJointsEXT xrLocateHandJointsEXT = nullptr;
 
 // XR_DOCS_TAG_BEGIN_include_linear_algebra
 // include xr linear algebra for XrVector and XrMatrix classes.
-#include <xr_linear_algebra.h>
+#include <xr_linear.h>
 // Declare some useful operators for vectors:
 XrVector3f operator-(XrVector3f a, XrVector3f b) {
     return {a.x - b.x, a.y - b.y, a.z - b.z};
@@ -644,9 +644,9 @@ private:
             30, 31, 32, 33, 34, 35,  // +Z
         };
 
-        m_vertexBuffer = m_graphicsAPI->CreateBuffer({GraphicsAPI::BufferCreateInfo::Type::VERTEX, sizeof(float) * 4, sizeof(cubeVertices), &cubeVertices});
+        m_vertexBuffer = m_graphicsAPI->CreateBuffer({GraphicsAPIBase::BufferCreateInfo::Type::VERTEX, sizeof(float) * 4, sizeof(cubeVertices), &cubeVertices});
 
-        m_indexBuffer = m_graphicsAPI->CreateBuffer({GraphicsAPI::BufferCreateInfo::Type::INDEX, sizeof(uint32_t), sizeof(cubeIndices), &cubeIndices});
+        m_indexBuffer = m_graphicsAPI->CreateBuffer({GraphicsAPIBase::BufferCreateInfo::Type::INDEX, sizeof(uint32_t), sizeof(cubeIndices), &cubeIndices});
 
         // XR_DOCS_TAG_BEGIN_Update_numberOfCuboids
         size_t numberOfCuboids = 64 + 2 + 2;
@@ -654,17 +654,17 @@ private:
         // XR_DOCS_TAG_BEGIN_AddHandCuboids
         numberOfCuboids += XR_HAND_JOINT_COUNT_EXT * 2;
         // XR_DOCS_TAG_END_AddHandCuboids
-        m_uniformBuffer_Camera = m_graphicsAPI->CreateBuffer({GraphicsAPI::BufferCreateInfo::Type::UNIFORM, 0, sizeof(CameraConstants) * numberOfCuboids, nullptr});
-        m_uniformBuffer_Normals = m_graphicsAPI->CreateBuffer({GraphicsAPI::BufferCreateInfo::Type::UNIFORM, 0, sizeof(normals), &normals});
+        m_uniformBuffer_Camera = m_graphicsAPI->CreateBuffer({GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM, 0, sizeof(CameraConstants) * numberOfCuboids, nullptr});
+        m_uniformBuffer_Normals = m_graphicsAPI->CreateBuffer({GraphicsAPIBase::BufferCreateInfo::Type::UNIFORM, 0, sizeof(normals), &normals});
         // XR_DOCS_TAG_END_CreateResources1_1
 
         // XR_DOCS_TAG_BEGIN_CreateResources2_OpenGL
         if (m_apiType == OPENGL) {
             std::string vertexSource = ReadTextFile("VertexShader.glsl");
-            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
             std::string fragmentSource = ReadTextFile("PixelShader.glsl");
-            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_OpenGL
 #if !defined(__ANDROID__)
@@ -672,10 +672,10 @@ private:
         // XR_DOCS_TAG_BEGIN_CreateResources2_VulkanWindowsLinux
         if (m_apiType == VULKAN) {
             std::vector<char> vertexSource = ReadBinaryFile("VertexShader.spv");
-            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
             std::vector<char> fragmentSource = ReadBinaryFile("PixelShader.spv");
-            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_VulkanWindowsLinux
 #else   // defined(__ANDROID__)
@@ -683,52 +683,52 @@ private:
         // XR_DOCS_TAG_BEGIN_CreateResources2_VulkanAndroid
         if (m_apiType == VULKAN) {
             std::vector<char> vertexSource = ReadBinaryFile("shaders/VertexShader.spv", androidApp->activity->assetManager);
-            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
             std::vector<char> fragmentSource = ReadBinaryFile("shaders/PixelShader.spv", androidApp->activity->assetManager);
-            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_VulkanAndroid
         // XR_DOCS_TAG_BEGIN_CreateResources2_OpenGLES
         if (m_apiType == OPENGL_ES) {
             std::string vertexSource = ReadTextFile("shaders/VertexShader_GLES.glsl", androidApp->activity->assetManager);
-            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
             std::string fragmentSource = ReadTextFile("shaders/PixelShader_GLES.glsl", androidApp->activity->assetManager);
-            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_OpenGLES
 #endif  // !defined(__ANDROID__)
         // XR_DOCS_TAG_BEGIN_CreateResources2_D3D
         if (m_apiType == D3D11) {
             std::vector<char> vertexSource = ReadBinaryFile("VertexShader_5_0.cso");
-            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
             std::vector<char> fragmentSource = ReadBinaryFile("PixelShader_5_0.cso");
-            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         if (m_apiType == D3D12) {
             std::vector<char> vertexSource = ReadBinaryFile("VertexShader_5_1.cso");
-            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
+            m_vertexShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::VERTEX, vertexSource.data(), vertexSource.size()});
 
             std::vector<char> fragmentSource = ReadBinaryFile("PixelShader_5_1.cso");
-            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPI::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
+            m_fragmentShader = m_graphicsAPI->CreateShader({GraphicsAPIBase::ShaderCreateInfo::Type::FRAGMENT, fragmentSource.data(), fragmentSource.size()});
         }
         // XR_DOCS_TAG_END_CreateResources2_D3D
 
         // XR_DOCS_TAG_BEGIN_CreateResources3
-        GraphicsAPI::PipelineCreateInfo pipelineCI;
+        GraphicsAPIBase::PipelineCreateInfo pipelineCI;
         pipelineCI.shaders = {m_vertexShader, m_fragmentShader};
-        pipelineCI.vertexInputState.attributes = {{0, 0, GraphicsAPI::VertexType::VEC4, 0, "TEXCOORD"}};
+        pipelineCI.vertexInputState.attributes = {{0, 0, GraphicsAPIBase::VertexType::VEC4, 0, "TEXCOORD"}};
         pipelineCI.vertexInputState.bindings = {{0, 0, 4 * sizeof(float)}};
-        pipelineCI.inputAssemblyState = {GraphicsAPI::PrimitiveTopology::TRIANGLE_LIST, false};
-        pipelineCI.rasterisationState = {false, false, GraphicsAPI::PolygonMode::FILL, GraphicsAPI::CullMode::BACK, GraphicsAPI::FrontFace::COUNTER_CLOCKWISE, false, 0.0f, 0.0f, 0.0f, 1.0f};
+        pipelineCI.inputAssemblyState = {GraphicsAPIBase::PrimitiveTopology::TRIANGLE_LIST, false};
+        pipelineCI.rasterisationState = {false, false, GraphicsAPIBase::PolygonMode::FILL, GraphicsAPIBase::CullMode::BACK, GraphicsAPIBase::FrontFace::COUNTER_CLOCKWISE, false, 0.0f, 0.0f, 0.0f, 1.0f};
         pipelineCI.multisampleState = {1, false, 1.0f, 0xFFFFFFFF, false, false};
-        pipelineCI.depthStencilState = {true, true, GraphicsAPI::CompareOp::LESS_OR_EQUAL, false, false, {}, {}, 0.0f, 1.0f};
-        pipelineCI.colorBlendState = {false, GraphicsAPI::LogicOp::NO_OP, {{true, GraphicsAPI::BlendFactor::SRC_ALPHA, GraphicsAPI::BlendFactor::ONE_MINUS_SRC_ALPHA, GraphicsAPI::BlendOp::ADD, GraphicsAPI::BlendFactor::ONE, GraphicsAPI::BlendFactor::ZERO, GraphicsAPI::BlendOp::ADD, (GraphicsAPI::ColorComponentBit)15}}, {0.0f, 0.0f, 0.0f, 0.0f}};
+        pipelineCI.depthStencilState = {true, true, GraphicsAPIBase::CompareOp::LESS_OR_EQUAL, false, false, {}, {}, 0.0f, 1.0f};
+        pipelineCI.colorBlendState = {false, GraphicsAPIBase::LogicOp::NO_OP, {{true, GraphicsAPIBase::BlendFactor::SRC_ALPHA, GraphicsAPIBase::BlendFactor::ONE_MINUS_SRC_ALPHA, GraphicsAPIBase::BlendOp::ADD, GraphicsAPIBase::BlendFactor::ONE, GraphicsAPIBase::BlendFactor::ZERO, GraphicsAPIBase::BlendOp::ADD, (GraphicsAPIBase::ColorComponentBit)15}}, {0.0f, 0.0f, 0.0f, 0.0f}};
         pipelineCI.colorFormats = {m_colorSwapchainInfos[0].swapchainFormat};
         pipelineCI.depthFormat = m_depthSwapchainInfos[0].swapchainFormat;
-        pipelineCI.layout = {{0, nullptr, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX},
-                             {1, nullptr, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX},
-                             {2, nullptr, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::FRAGMENT}};
+        pipelineCI.layout = {{0, nullptr, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX},
+                             {1, nullptr, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX},
+                             {2, nullptr, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::FRAGMENT}};
         m_pipeline = m_graphicsAPI->CreatePipeline(pipelineCI);
         // XR_DOCS_TAG_END_CreateResources3
 
@@ -1049,7 +1049,7 @@ private:
             XrSwapchainCreateInfo swapchainCI{XR_TYPE_SWAPCHAIN_CREATE_INFO};
             swapchainCI.createFlags = 0;
             swapchainCI.usageFlags = XR_SWAPCHAIN_USAGE_SAMPLED_BIT | XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT;
-            swapchainCI.format = m_graphicsAPI->SelectColorSwapchainFormat(formats);                // Use GraphicsAPI to select the first compatible format.
+            swapchainCI.format = m_graphicsAPI->SelectColorSwapchainFormat(formats);                // Use GraphicsAPIBase to select the first compatible format.
             swapchainCI.sampleCount = m_viewConfigurationViews[i].recommendedSwapchainSampleCount;  // Use the recommended values from the XrViewConfigurationView.
             swapchainCI.width = m_viewConfigurationViews[i].recommendedImageRectWidth;
             swapchainCI.height = m_viewConfigurationViews[i].recommendedImageRectHeight;
@@ -1062,7 +1062,7 @@ private:
             // Depth.
             swapchainCI.createFlags = 0;
             swapchainCI.usageFlags = XR_SWAPCHAIN_USAGE_SAMPLED_BIT | XR_SWAPCHAIN_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
-            swapchainCI.format = m_graphicsAPI->SelectDepthSwapchainFormat(formats);                // Use GraphicsAPI to select the first compatible format.
+            swapchainCI.format = m_graphicsAPI->SelectDepthSwapchainFormat(formats);                // Use GraphicsAPIBase to select the first compatible format.
             swapchainCI.sampleCount = m_viewConfigurationViews[i].recommendedSwapchainSampleCount;  // Use the recommended values from the XrViewConfigurationView.
             swapchainCI.width = m_viewConfigurationViews[i].recommendedImageRectWidth;
             swapchainCI.height = m_viewConfigurationViews[i].recommendedImageRectHeight;
@@ -1074,27 +1074,27 @@ private:
             // XR_DOCS_TAG_END_CreateSwapchains
 
             // XR_DOCS_TAG_BEGIN_EnumerateSwapchainImages
-            // Get the number of images in the color/depth swapchain and allocate Swapchain image data via GraphicsAPI to store the returned array.
+            // Get the number of images in the color/depth swapchain and allocate Swapchain image data via GraphicsAPIBase to store the returned array.
             uint32_t colorSwapchainImageCount = 0;
             OPENXR_CHECK(xrEnumerateSwapchainImages(colorSwapchainInfo.swapchain, 0, &colorSwapchainImageCount, nullptr), "Failed to enumerate Color Swapchain Images.");
-            XrSwapchainImageBaseHeader *colorSwapchainImages = m_graphicsAPI->AllocateSwapchainImageData(colorSwapchainInfo.swapchain, GraphicsAPI::SwapchainType::COLOR, colorSwapchainImageCount);
+            XrSwapchainImageBaseHeader *colorSwapchainImages = m_graphicsAPI->AllocateSwapchainImageData(colorSwapchainInfo.swapchain, GraphicsAPIBase::SwapchainType::COLOR, colorSwapchainImageCount);
             OPENXR_CHECK(xrEnumerateSwapchainImages(colorSwapchainInfo.swapchain, colorSwapchainImageCount, &colorSwapchainImageCount, colorSwapchainImages), "Failed to enumerate Color Swapchain Images.");
 
             uint32_t depthSwapchainImageCount = 0;
             OPENXR_CHECK(xrEnumerateSwapchainImages(depthSwapchainInfo.swapchain, 0, &depthSwapchainImageCount, nullptr), "Failed to enumerate Depth Swapchain Images.");
-            XrSwapchainImageBaseHeader *depthSwapchainImages = m_graphicsAPI->AllocateSwapchainImageData(depthSwapchainInfo.swapchain, GraphicsAPI::SwapchainType::DEPTH, depthSwapchainImageCount);
+            XrSwapchainImageBaseHeader *depthSwapchainImages = m_graphicsAPI->AllocateSwapchainImageData(depthSwapchainInfo.swapchain, GraphicsAPIBase::SwapchainType::DEPTH, depthSwapchainImageCount);
             OPENXR_CHECK(xrEnumerateSwapchainImages(depthSwapchainInfo.swapchain, depthSwapchainImageCount, &depthSwapchainImageCount, depthSwapchainImages), "Failed to enumerate Depth Swapchain Images.");
             // XR_DOCS_TAG_END_EnumerateSwapchainImages
 
             // XR_DOCS_TAG_BEGIN_CreateImageViews
-            // Per image in the swapchains, fill out a GraphicsAPI::ImageViewCreateInfo structure and create a color/depth image view.
+            // Per image in the swapchains, fill out a GraphicsAPIBase::ImageViewCreateInfo structure and create a color/depth image view.
             for (uint32_t j = 0; j < colorSwapchainImageCount; j++) {
-                GraphicsAPI::ImageViewCreateInfo imageViewCI;
+                GraphicsAPIBase::ImageViewCreateInfo imageViewCI;
                 imageViewCI.image = m_graphicsAPI->GetSwapchainImage(colorSwapchainInfo.swapchain, j);
-                imageViewCI.type = GraphicsAPI::ImageViewCreateInfo::Type::RTV;
-                imageViewCI.view = GraphicsAPI::ImageViewCreateInfo::View::TYPE_2D;
+                imageViewCI.type = GraphicsAPIBase::ImageViewCreateInfo::Type::RTV;
+                imageViewCI.view = GraphicsAPIBase::ImageViewCreateInfo::View::TYPE_2D;
                 imageViewCI.format = colorSwapchainInfo.swapchainFormat;
-                imageViewCI.aspect = GraphicsAPI::ImageViewCreateInfo::Aspect::COLOR_BIT;
+                imageViewCI.aspect = GraphicsAPIBase::ImageViewCreateInfo::Aspect::COLOR_BIT;
                 imageViewCI.baseMipLevel = 0;
                 imageViewCI.levelCount = 1;
                 imageViewCI.baseArrayLayer = 0;
@@ -1102,12 +1102,12 @@ private:
                 colorSwapchainInfo.imageViews.push_back(m_graphicsAPI->CreateImageView(imageViewCI));
             }
             for (uint32_t j = 0; j < depthSwapchainImageCount; j++) {
-                GraphicsAPI::ImageViewCreateInfo imageViewCI;
+                GraphicsAPIBase::ImageViewCreateInfo imageViewCI;
                 imageViewCI.image = m_graphicsAPI->GetSwapchainImage(depthSwapchainInfo.swapchain, j);
-                imageViewCI.type = GraphicsAPI::ImageViewCreateInfo::Type::DSV;
-                imageViewCI.view = GraphicsAPI::ImageViewCreateInfo::View::TYPE_2D;
+                imageViewCI.type = GraphicsAPIBase::ImageViewCreateInfo::Type::DSV;
+                imageViewCI.view = GraphicsAPIBase::ImageViewCreateInfo::View::TYPE_2D;
                 imageViewCI.format = depthSwapchainInfo.swapchainFormat;
-                imageViewCI.aspect = GraphicsAPI::ImageViewCreateInfo::Aspect::DEPTH_BIT;
+                imageViewCI.aspect = GraphicsAPIBase::ImageViewCreateInfo::Aspect::DEPTH_BIT;
                 imageViewCI.baseMipLevel = 0;
                 imageViewCI.levelCount = 1;
                 imageViewCI.baseArrayLayer = 0;
@@ -1125,7 +1125,7 @@ private:
             SwapchainInfo &colorSwapchainInfo = m_colorSwapchainInfos[i];
             SwapchainInfo &depthSwapchainInfo = m_depthSwapchainInfos[i];
 
-            // Destroy the color and depth image views from GraphicsAPI.
+            // Destroy the color and depth image views from GraphicsAPIBase.
             for (void *&imageView : colorSwapchainInfo.imageViews) {
                 m_graphicsAPI->DestroyImageView(imageView);
             }
@@ -1158,8 +1158,8 @@ private:
         m_graphicsAPI->SetPipeline(m_pipeline);
 
         m_graphicsAPI->SetBufferData(m_uniformBuffer_Camera, offsetCameraUB, sizeof(CameraConstants), &cameraConstants);
-        m_graphicsAPI->SetDescriptor({0, m_uniformBuffer_Camera, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX, false, offsetCameraUB, sizeof(CameraConstants)});
-        m_graphicsAPI->SetDescriptor({1, m_uniformBuffer_Normals, GraphicsAPI::DescriptorInfo::Type::BUFFER, GraphicsAPI::DescriptorInfo::Stage::VERTEX, false, 0, sizeof(normals)});
+        m_graphicsAPI->SetDescriptor({0, m_uniformBuffer_Camera, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX, false, offsetCameraUB, sizeof(CameraConstants)});
+        m_graphicsAPI->SetDescriptor({1, m_uniformBuffer_Normals, GraphicsAPIBase::DescriptorInfo::Type::BUFFER, GraphicsAPIBase::DescriptorInfo::Stage::VERTEX, false, 0, sizeof(normals)});
 
         m_graphicsAPI->UpdateDescriptors();
 
@@ -1264,8 +1264,8 @@ private:
             // Get the width and height and construct the viewport and scissors.
             const uint32_t &width = m_viewConfigurationViews[i].recommendedImageRectWidth;
             const uint32_t &height = m_viewConfigurationViews[i].recommendedImageRectHeight;
-            GraphicsAPI::Viewport viewport = {0.0f, 0.0f, (float)width, (float)height, 0.0f, 1.0f};
-            GraphicsAPI::Rect2D scissor = {{(int32_t)0, (int32_t)0}, {width, height}};
+            GraphicsAPIBase::Viewport viewport = {0.0f, 0.0f, (float)width, (float)height, 0.0f, 1.0f};
+            GraphicsAPIBase::Rect2D scissor = {{(int32_t)0, (int32_t)0}, {width, height}};
             float nearZ = 0.05f;
             float farZ = 100.0f;
 
@@ -1318,7 +1318,7 @@ private:
             // Compute the view-projection transform.
             // All matrices (including OpenXR's) are column-major, right-handed.
             XrMatrix4x4f proj;
-            XrMatrix4x4f_CreateProjectionFov(&proj, m_apiType, views[i].fov, nearZ, farZ);
+            XrMatrix4x4f_CreateProjectionFov(&proj, ToXrLinearGraphicsAPI(m_apiType), views[i].fov, nearZ, farZ);
             XrMatrix4x4f toView;
             XrVector3f scale1m{1.0f, 1.0f, 1.0f};
             XrMatrix4x4f_CreateTranslationRotationScale(&toView, &views[i].pose.position, &views[i].pose.orientation, &scale1m);
@@ -1482,7 +1482,7 @@ private:
     XrSystemProperties m_systemProperties = {XR_TYPE_SYSTEM_PROPERTIES};
 
     GraphicsAPI_Type m_apiType = UNKNOWN;
-    std::unique_ptr<GraphicsAPI> m_graphicsAPI = nullptr;
+    std::unique_ptr<GraphicsAPIBase> m_graphicsAPI = nullptr;
 
     XrSession m_session = {};
     XrSessionState m_sessionState = XR_SESSION_STATE_UNKNOWN;
