@@ -254,9 +254,9 @@ private:
 
         // XR_DOCS_TAG_BEGIN_ExtensionFunctions
         if (IsStringInVector(m_activeInstanceExtensions, XR_EXT_HAND_TRACKING_EXTENSION_NAME)) {
-            OPENXR_CHECK(xrGetInstanceProcAddr(m_xrInstance, "xrCreateHandTrackerEXT", (PFN_xrVoidFunction *)&xrCreateHandTrackerEXT), "Failed to get xrCreateHandTrackerEXT.");
-            OPENXR_CHECK(xrGetInstanceProcAddr(m_xrInstance, "xrDestroyHandTrackerEXT", (PFN_xrVoidFunction *)&xrDestroyHandTrackerEXT), "Failed to get xrDestroyHandTrackerEXT.");
-            OPENXR_CHECK(xrGetInstanceProcAddr(m_xrInstance, "xrLocateHandJointsEXT", (PFN_xrVoidFunction *)&xrLocateHandJointsEXT), "Failed to get xrLocateHandJointsEXT.");
+            OPENXR_CHECK(xrGetInstanceProcAddr(m_xrInstance, "xrCreateHandTrackerEXT", reinterpret_cast<PFN_xrVoidFunction *>(&xrCreateHandTrackerEXT)), "Failed to get xrCreateHandTrackerEXT.");
+            OPENXR_CHECK(xrGetInstanceProcAddr(m_xrInstance, "xrDestroyHandTrackerEXT", reinterpret_cast<PFN_xrVoidFunction *>(&xrDestroyHandTrackerEXT)), "Failed to get xrDestroyHandTrackerEXT.");
+            OPENXR_CHECK(xrGetInstanceProcAddr(m_xrInstance, "xrLocateHandJointsEXT", reinterpret_cast<PFN_xrVoidFunction *>(&xrLocateHandJointsEXT)), "Failed to get xrLocateHandJointsEXT.");
         }
         // XR_DOCS_TAG_END_ExtensionFunctions
     }
@@ -1638,7 +1638,7 @@ void android_main(struct android_app *app) {
     // Without this, there's is no loader and thus our function calls to OpenXR would fail.
     XrInstance m_xrInstance = XR_NULL_HANDLE;  // Dummy XrInstance variable for OPENXR_CHECK macro.
     PFN_xrInitializeLoaderKHR xrInitializeLoaderKHR = nullptr;
-    OPENXR_CHECK(xrGetInstanceProcAddr(XR_NULL_HANDLE, "xrInitializeLoaderKHR", (PFN_xrVoidFunction *)&xrInitializeLoaderKHR), "Failed to get InstanceProcAddr for xrInitializeLoaderKHR.");
+    OPENXR_CHECK(xrGetInstanceProcAddr(XR_NULL_HANDLE, "xrInitializeLoaderKHR", reinterpret_cast<PFN_xrVoidFunction *>(&xrInitializeLoaderKHR)), "Failed to get InstanceProcAddr for xrInitializeLoaderKHR.");
     if (!xrInitializeLoaderKHR) {
         return;
     }
