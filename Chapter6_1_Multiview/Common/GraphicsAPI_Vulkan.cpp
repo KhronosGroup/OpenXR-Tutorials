@@ -11,14 +11,14 @@
 
 #if defined(XR_USE_GRAPHICS_API_VULKAN)
 
-#define VULKAN_CHECK(x, y)                                                                         \
-    {                                                                                              \
-        VkResult result = (x);                                                                     \
-        if (result != VK_SUCCESS) {                                                                \
-            std::cout << "ERROR: VULKAN: " << std::hex << "0x" << result << std::dec << std::endl; \
-            std::cout << "ERROR: VULKAN: " << (y) << std::endl;                                    \
-        }                                                                                          \
-    }
+#define VULKAN_CHECK(x, y)                                                                              \
+    do {                                                                                                \
+        VkResult checkResult = (x);                                                                     \
+        if (checkResult != VK_SUCCESS) {                                                                \
+            std::cout << "ERROR: VULKAN: " << std::hex << "0x" << checkResult << std::dec << std::endl; \
+            std::cout << "ERROR: VULKAN: " << (y) << std::endl;                                         \
+        }                                                                                               \
+    } while (0)
 
 #if defined(__ANDROID__) && !defined(VK_API_MAKE_VERSION)
 #define VK_MAKE_API_VERSION(variant, major, minor, patch) VK_MAKE_VERSION(major, minor, patch)
@@ -228,7 +228,7 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan() {
     fenceCI.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
     fenceCI.pNext = nullptr;
     fenceCI.flags = VK_FENCE_CREATE_SIGNALED_BIT;
-    VULKAN_CHECK(vkCreateFence(device, &fenceCI, nullptr, &fence), "Failed to create Fence.")
+    VULKAN_CHECK(vkCreateFence(device, &fenceCI, nullptr, &fence), "Failed to create Fence.");
 
     uint32_t maxSets = 1024;
     std::vector<VkDescriptorPoolSize> poolSizes{
@@ -426,7 +426,7 @@ GraphicsAPI_Vulkan::GraphicsAPI_Vulkan(XrInstance m_xrInstance, XrSystemId syste
     fenceCI.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
     fenceCI.pNext = nullptr;
     fenceCI.flags = VK_FENCE_CREATE_SIGNALED_BIT;
-    VULKAN_CHECK(vkCreateFence(device, &fenceCI, nullptr, &fence), "Failed to create Fence.")
+    VULKAN_CHECK(vkCreateFence(device, &fenceCI, nullptr, &fence), "Failed to create Fence.");
 
     uint32_t maxSets = 1024;
     std::vector<VkDescriptorPoolSize> poolSizes{
@@ -580,9 +580,6 @@ void GraphicsAPI_Vulkan::AcquireDesktopSwapchanImage(void *swapchain, uint32_t &
 void GraphicsAPI_Vulkan::PresentDesktopSwapchainImage(void *swapchain, uint32_t index) {
     imageStates.erase(currentDesktopSwapchainImage);
     currentDesktopSwapchainImage = VK_NULL_HANDLE;
-
-    VkQueue queue{};
-    vkGetDeviceQueue(device, queueFamilyIndex, queueIndex, &queue);
 
     VkSwapchainKHR vkSwapchain = (VkSwapchainKHR)swapchain;
     VkPresentInfoKHR pi;
@@ -1127,7 +1124,7 @@ void GraphicsAPI_Vulkan::DestroyPipeline(void *&pipeline) {
 
 void GraphicsAPI_Vulkan::BeginRendering() {
     VULKAN_CHECK(vkWaitForFences(device, 1, &fence, true, UINT64_MAX), "Failed to wait for Fence");
-    VULKAN_CHECK(vkResetFences(device, 1, &fence), "Failed to reset Fence.")
+    VULKAN_CHECK(vkResetFences(device, 1, &fence), "Failed to reset Fence.");
 
     // VULKAN_CHECK(vkResetDescriptorPool(device, descriptorPool, VkDescriptorPoolResetFlags(0)), "Failed to rest DescriptorPool")
     for (const auto &descSet : cmdBufferDescriptorSets[cmdBuffer]) {

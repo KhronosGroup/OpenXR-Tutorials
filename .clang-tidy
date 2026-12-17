@@ -32,7 +32,10 @@ Checks: >
   -performance-no-int-to-ptr,
   readability-container-size-empty,
   readability-misleading-indentation,
-  readability-redundant-string-cstr
+  readability-redundant-string-cstr,
+  clang-diagnostic-shadow
+# clang-tidy reports a compiler warning only when its flag is passed and its clang-diagnostic check is on.
+ExtraArgs: [-Wshadow]
 # Only report warnings from the tutorial's own headers in Common/ or a Chapter folder. This skips
 # OpenXR (including copies fetched under Chapter*/app/.cxx), thirdparty, system headers and
 # Microsoft's d3dx12.h in Chapter6_1_Multiview/Common. Add new tutorial headers to the list.
