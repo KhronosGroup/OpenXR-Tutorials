@@ -779,8 +779,6 @@ void GraphicsAPI_OpenGL::SetRenderAttachments(void **colorViews, size_t colorVie
 
     // Color
     for (size_t i = 0; i < colorViewCount; i++) {
-        GLenum attachment = GL_COLOR_ATTACHMENT0;
-
         GLuint glColorView = (GLuint)(uint64_t)colorViews[i];
         const ImageViewCreateInfo &imageViewCI = imageViews[glColorView];
 
