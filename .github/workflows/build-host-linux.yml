@@ -36,3 +36,10 @@ jobs:
           cd build
           cmake ..
           cmake --build .
+      # Chapter 6 is a separate CMake project. It ignores GFX and compiles every backend it finds, so
+      # only one graphics API's job builds it.
+      - name: Build Chapter 6 on ${{ matrix.os }}
+        if: matrix.graphics == 'VULKAN'
+        run: |
+          cmake -S Chapter6_1_Multiview -B build-chapter6
+          cmake --build build-chapter6
