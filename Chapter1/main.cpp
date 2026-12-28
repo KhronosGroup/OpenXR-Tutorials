@@ -119,9 +119,12 @@ private:
     }
 #endif
 
+#if defined(__ANDROID__)
 private:
+    // Only the Android PollSystemEvents() uses these in this chapter.
     bool m_applicationRunning = true;
     bool m_sessionRunning = false;
+#endif
 };
 
 void OpenXRTutorial_Main(GraphicsAPI_Type apiType) {

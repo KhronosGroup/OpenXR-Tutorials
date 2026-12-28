@@ -921,7 +921,6 @@ private:
         }
         // XR_DOCS_TAG_BEGIN_PollHands
         if (handTrackingSystemProperties.supportsHandTracking) {
-            XrActionStateGetInfo getInfo{XR_TYPE_ACTION_STATE_GET_INFO};
             for (int i = 0; i < 2; i++) {
                 bool Unobstructed = true;
                 Hand &hand = m_hands[i];
@@ -967,7 +966,7 @@ private:
                 // Only if the pose was detected this frame:
                 if (m_handPoseState[i].isActive) {
                     // For each block:
-                    for (int j = 0; j < m_blocks.size(); j++) {
+                    for (int j = 0; j < static_cast<int>(m_blocks.size()); j++) {
                         auto block = m_blocks[j];
                         // How far is it from the hand to this block?
                         XrVector3f diff = block.pose.position - m_handPose[i].position;
@@ -1342,7 +1341,7 @@ private:
                     RenderCuboid(m_handPose[j], {0.02f, 0.04f, 0.10f}, {1.f, 1.f, 1.f});
                 }
             }
-            for (int j = 0; j < m_blocks.size(); j++) {
+            for (int j = 0; j < static_cast<int>(m_blocks.size()); j++) {
                 auto &thisBlock = m_blocks[j];
                 XrVector3f sc = thisBlock.scale;
                 if (j == m_nearBlock[0] || j == m_nearBlock[1])
@@ -1545,8 +1544,6 @@ private:
     };
     // The list of block instances.
     std::vector<Block> m_blocks;
-    // Don't let too many m_blocks get created.
-    const size_t m_maxBlockCount = 100;
     // Which block, if any, is being held by each of the user's hands or controllers.
     int m_grabbedBlock[2] = {-1, -1};
     // Which block, if any, is nearby to each hand or controller.
@@ -1556,7 +1553,7 @@ private:
     // XR_DOCS_TAG_BEGIN_Actions
     XrActionSet m_actionSet;
     // An action for grabbing blocks, and an action to change the color of a block.
-    XrAction m_grabCubeAction, m_spawnCubeAction, m_changeColorAction;
+    XrAction m_grabCubeAction, m_changeColorAction;
     // The realtime states of these actions.
     XrActionStateFloat m_grabState[2] = {{XR_TYPE_ACTION_STATE_FLOAT}, {XR_TYPE_ACTION_STATE_FLOAT}};
     XrActionStateBoolean m_changeColorState[2] = {{XR_TYPE_ACTION_STATE_BOOLEAN}, {XR_TYPE_ACTION_STATE_BOOLEAN}};

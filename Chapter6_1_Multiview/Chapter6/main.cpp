@@ -685,7 +685,6 @@ private:
             for (int j = 0; j < 4; j++) {
                 float y = scale * (float(j) - 1.5f) + center.y;
                 for (int k = 0; k < 4; k++) {
-                    float angleRad = 0;
                     float z = scale * (float(k) - 1.5f) + center.z;
                     // No rotation
                     XrQuaternionf q = {0.0f, 0.0f, 0.0f, 1.0f};
@@ -891,7 +890,7 @@ private:
                 // Only if the pose was detected this frame:
                 if (m_handPoseState[i].isActive) {
                     // For each block:
-                    for (int j = 0; j < m_blocks.size(); j++) {
+                    for (int j = 0; j < static_cast<int>(m_blocks.size()); j++) {
                         auto block = m_blocks[j];
                         // How far is it from the hand to this block?
                         XrVector3f diff = block.pose.position - m_handPose[i].position;
@@ -1254,7 +1253,7 @@ private:
             }
         }
         // XR_DOCS_TAG_END_CallRenderCuboid2
-        for (int i = 0; i < m_blocks.size(); i++) {
+        for (int i = 0; i < static_cast<int>(m_blocks.size()); i++) {
             auto &thisBlock = m_blocks[i];
             XrVector3f sc = thisBlock.scale;
             if (i == m_nearBlock[0] || i == m_nearBlock[1])
